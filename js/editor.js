@@ -193,7 +193,7 @@
   /* ---------------- Formatleiste ---------------- */
   const FONTS = [
     ['', 'Standard'], 
-    ['Arial, Helvetica, sans-serif', 'Arial'], ['Verdana, sans-serif', 'Verdana'], ['Georgia, serif', 'Georgia'],
+    ['Calibri, Arial, sans-serif', 'Calibri'], ['Arial, Helvetica, sans-serif', 'Arial'], ['Verdana, sans-serif', 'Verdana'], ['Georgia, serif', 'Georgia'],
     ['"Times New Roman", serif', 'Times New Roman'], ['"Courier New", monospace', 'Courier New']
   ];
   const fmt = document.createElement('div');
