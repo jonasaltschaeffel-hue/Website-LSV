@@ -192,7 +192,7 @@
 
   /* ---------------- Formatleiste ---------------- */
   const FONTS = [
-    ['', 'Standard'], ['Barlow, sans-serif', 'Barlow'], ['"Barlow Condensed", sans-serif', 'Barlow Condensed'],
+    ['', 'Standard'], 
     ['Arial, Helvetica, sans-serif', 'Arial'], ['Verdana, sans-serif', 'Verdana'], ['Georgia, serif', 'Georgia'],
     ['"Times New Roman", serif', 'Times New Roman'], ['"Courier New", monospace', 'Courier New']
   ];
