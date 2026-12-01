@@ -56,6 +56,8 @@
   #kontakt .k-fehler:empty{display:none}
   #contact-form button:disabled{opacity:.6;cursor:wait}
   #kontakt .k-danke .lead{margin-bottom:14px}
+  /* Handy/Tablet: Überschrift mitschrumpfen lassen (überstimmt die feste Größe aus dem Bearbeitungsmodus) */
+  @media (max-width:900px){ #start h1{font-size:clamp(34px,12.5vw,80px)!important;overflow-wrap:anywhere} }
 </style>
 </head>
 <body>
