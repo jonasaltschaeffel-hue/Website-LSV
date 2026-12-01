@@ -309,11 +309,11 @@ main .card,main .article{animation:lsv-rise-in .9s cubic-bezier(.2,.7,.2,1) both
 
 /* ---------- Info-Unterseiten: ruhiger hellblauer Hintergrund statt Wolken ---------- */
 body.artikel::before{background:linear-gradient(180deg,#5aa3e4 0%,#86bdee 32%,#acd2f3 65%,#c6e0f6 100%)}
-/* Domlandschaft aus dem Wappen (ohne Flieger) dezent unten rechts im Hintergrund */
-body.artikel::after{content:"";position:fixed;right:0;bottom:0;width:min(80vw,860px);aspect-ratio:951/789;z-index:-1;pointer-events:none;
+/* Domlandschaft aus dem Wappen (ohne Flieger) – nur auf der Startseite */
+body.start::after{content:"";position:fixed;right:0;bottom:0;width:min(80vw,860px);aspect-ratio:951/789;z-index:-1;pointer-events:none;
   background:url(../img/domlandschaft.png) right bottom/contain no-repeat;opacity:.16}
 /* Desktop: Domlandschaft über die ganze Fläche, Turmspitzen bleiben sichtbar */
-@media (min-width:900px){body.artikel::after{left:0;top:0;width:auto;height:100vh;height:100lvh;aspect-ratio:auto;background-size:cover;background-position:center 30%;opacity:.14}}
+@media (min-width:900px){body.start::after{left:0;top:0;width:auto;height:100vh;height:100lvh;aspect-ratio:auto;background-size:cover;background-position:center 30%;opacity:.14}}
 html:has(body.artikel){background:#c6e0f6}
 body.artikel #sky{display:none}
 body.artikel main{color:var(--navy);text-shadow:none;--shadow:none}

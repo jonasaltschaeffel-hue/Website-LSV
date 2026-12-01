@@ -65,7 +65,7 @@ window.LSVBilder = (() => {
     if (document.querySelector('link[data-bilder-css]')) return;
     const l = document.createElement('link');
     l.rel = 'stylesheet'; l.dataset.bilderCss = '';
-    l.href = new URL('../css/bilder.css?v=1', document.querySelector('script[src*="bildersammlung.js"]').src).href;
+    l.href = new URL('../css/bilder.css?v=20261201b', document.querySelector('script[src*="bildersammlung.js"]').src).href;
     document.head.appendChild(l);
   }
 
