@@ -120,9 +120,12 @@ vec3 skyColor(vec2 uv, float aspect){
   return c;
 }
 
-void layer(inout vec3 col, vec2 uv, float aspect, float scale, float base, float speed, float drift, float haze, float seed){
+void layer(inout vec3 col, vec2 uv, float aspect, float scale, float base, float speed, float drift, float haze, float seed, float rightOnly){
+  // rightOnly: Schicht nur rechts zeigen, nach links weich ausblenden
+  if (rightOnly > 0.5 && uv.x / aspect < 0.38) return;
   float off = -(uScroll * speed + uTime * drift) * scale;
   vec2 p = vec2(uv.x * scale + off + seed * 11.0, (uv.y - base) * scale);
+  if (rightOnly > 0.5) p.x -= 0.64;   // Wolke dieser Schicht weiter nach rechts
   if (p.y < -0.1 || p.y > 3.2) return;
   float d = cloud(p, seed, 1.0);
   if (d <= 0.001) return;
@@ -154,6 +157,7 @@ void layer(inout vec3 col, vec2 uv, float aspect, float scale, float base, float
   c = mix(c, skyColor(uv, aspect), haze);
 
   float a = smoothstep(0.0, 0.32, d);
+  if (rightOnly > 0.5) a *= smoothstep(0.38, 0.62, uv.x / aspect);
   col = mix(col, c, a);
 }
 
@@ -162,11 +166,13 @@ void main(){
   float aspect = uRes.x / uRes.y;
   vec3 col = skyColor(uv, aspect);
 
-  //       scale base  speed drift haze  seed
-  layer(col, uv, aspect, 10.0, 0.04, 0.16, 0.004, 0.50, 1.0);
-  layer(col, uv, aspect, 6.5,  0.14, 0.28, 0.006, 0.32, 2.0);
-  layer(col, uv, aspect, 4.2,  0.28, 0.45, 0.009, 0.16, 3.0);
-  layer(col, uv, aspect, 2.6,  0.42, 0.75, 0.012, 0.04, 4.0);
+  //       scale base  speed drift haze  seed rechts
+  layer(col, uv, aspect, 10.0, 0.04, 0.16, 0.004, 0.50, 1.0, 0.0);
+  layer(col, uv, aspect, 6.5,  0.14, 0.28, 0.006, 0.32, 2.0, 0.0);
+  layer(col, uv, aspect, 4.2,  0.28, 0.45, 0.009, 0.16, 3.0, 0.0);
+  layer(col, uv, aspect, 2.6,  0.42, 0.75, 0.012, 0.04, 4.0, 0.0);
+  // zusätzliche nahe Wolken rechts vorne
+  layer(col, uv, aspect, 3.0,  0.30, 0.0,  0.0,   0.06, 5.0, 1.0);
 
   // leichtes Korn gegen Banding
   col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0;
