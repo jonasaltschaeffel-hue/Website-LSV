@@ -7,7 +7,7 @@
 <style>
   /* Streckenkarte: eigene, vereinfachte Darstellung der WeGlide-Flüge (Daten: daten/strecken/) */
   .sf-box{margin:22px 0 30px;background:radial-gradient(120% 90% at 50% 0%,#17406b 0%,#0d2440 60%,#091a30 100%);
-    border-radius:18px;padding:16px;color:#e8f1fb;box-shadow:0 22px 50px -24px rgba(6,28,58,.7)}
+    border-radius:6px;padding:16px;color:#e8f1fb;box-shadow:0 22px 50px -24px rgba(6,28,58,.7)}
   .sf-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
   .sf-jahre{display:flex;flex-wrap:wrap;gap:6px}
   .sf-jahre button{font:600 15px/1 Calibri,Carlito,Arial,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;
@@ -16,16 +16,16 @@
   .sf-jahre button[aria-selected="true"]{background:#ffc72c;border-color:#ffc72c;color:#0d2440}
   .sf-zahlen{font:500 15px/1.2 Calibri,Carlito,Arial,sans-serif;color:#b9cde3}
   .sf-zahlen b{font:700 22px/1 Calibri,Carlito,Arial,sans-serif;color:#fff;letter-spacing:.02em}
-  .sf-karte{position:relative;aspect-ratio:16/10;border-radius:12px;overflow:hidden;background:rgba(0,0,0,.18);touch-action:pan-y}
+  .sf-karte{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.18);touch-action:pan-y}
   .sf-karte canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
-  .sf-info{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 12px;border-radius:10px;
+  .sf-info{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 12px;border-radius:6px;
     background:rgba(6,20,38,.82);font-size:14px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s}
   .sf-info.an{opacity:1}
   .sf-info b{color:#ffc72c}
   .sf-leer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#b9cde3;font-size:15px}
   .sf-fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;font-size:12.5px;color:#8fa6c0}
   #sf-box .sf-fuss a{color:#cfe0f3}
-  @media (max-width:560px){ .sf-box{padding:12px;border-radius:14px} .sf-karte{aspect-ratio:4/5} .sf-jahre button{padding:8px 12px;font-size:14px} }
+  @media (max-width:560px){ .sf-box{padding:12px;border-radius:6px} .sf-karte{aspect-ratio:4/5} .sf-jahre button{padding:8px 12px;font-size:14px} }
 </style>
 </head>
 <body class="artikel">
