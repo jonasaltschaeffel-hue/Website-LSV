@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streckenflug – LSV Regensburg</title>
+<link rel="stylesheet" href="../css/stil.css">
+<style>
+  /* Streckenkarte: eigene, vereinfachte Darstellung der WeGlide-Flüge (Daten: daten/strecken/) */
+  .sf-box{margin:22px 0 30px;background:radial-gradient(120% 90% at 50% 0%,#17406b 0%,#0d2440 60%,#091a30 100%);
+    border-radius:6px;padding:16px;color:#e8f1fb;box-shadow:0 22px 50px -24px rgba(6,28,58,.7)}
+  .sf-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-bottom:12px}
+  .sf-jahre{display:flex;flex-wrap:wrap;gap:6px}
+  .sf-jahre button{font:600 15px/1 Calibri,Carlito,Arial,sans-serif;padding:9px 15px;border-radius:999px;cursor:pointer;
+    border:1.5px solid rgba(255,255,255,.25);background:rgba(255,255,255,.06);color:#e8f1fb;transition:background .2s,border-color .2s,color .2s}
+  .sf-jahre button:hover{border-color:rgba(255,255,255,.6)}
+  .sf-jahre button[aria-selected="true"]{background:#ffc72c;border-color:#ffc72c;color:#0d2440}
+  .sf-zahlen{font:500 15px/1.2 Calibri,Carlito,Arial,sans-serif;color:#b9cde3}
+  .sf-zahlen b{font:700 22px/1 Calibri,Carlito,Arial,sans-serif;color:#fff;letter-spacing:.02em}
+  .sf-karte{position:relative;aspect-ratio:16/10;border-radius:6px;overflow:hidden;background:rgba(0,0,0,.18);touch-action:pan-y}
+  .sf-karte canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .sf-info{position:absolute;left:12px;bottom:12px;max-width:calc(100% - 24px);padding:8px 12px;border-radius:6px;
+    background:rgba(6,20,38,.82);font-size:14px;line-height:1.35;pointer-events:none;opacity:0;transition:opacity .15s}
+  .sf-info.an{opacity:1}
+  .sf-info b{color:#ffc72c}
+  .sf-leer{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:20px;color:#b9cde3;font-size:15px}
+  .sf-fuss{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 14px;margin-top:10px;font-size:12.5px;color:#8fa6c0}
+  #sf-box .sf-fuss a{color:#cfe0f3}
+  @media (max-width:560px){ .sf-box{padding:12px;border-radius:6px} .sf-karte{aspect-ratio:4/5} .sf-jahre button{padding:8px 12px;font-size:14px} }
+</style>
+</head>
+<body class="artikel">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <a class="brand" href="../index.html" aria-label="LSV Regensburg – zur Startseite">
+    <img src="../img/wappen-lsv-regensburg.jpg" alt="Wappen des LSV Regensburg" hidden="" onload="this.hidden=false;this.nextElementSibling.setAttribute('hidden','')">
+    <svg class="shield" viewBox="0 0 44 52" aria-hidden="true">
+      <path d="M2 3h40v22c0 13-9 21-20 25C11 46 2 38 2 25Z" fill="#fff" stroke="#0f2c4c" stroke-width="2.5"></path>
+      <path d="M22 4v45" stroke="#c8102e" stroke-width="2"></path>
+      <text x="22" y="30" text-anchor="middle" font-family="Calibri,Carlito,Arial" font-weight="700" font-size="11" fill="#0f2c4c">LSV</text>
+    </svg>
+    <span class="name">LSV Regensburg e.V.</span>
+  </a>
+  <button id="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="tabs">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+  </button>
+  <!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->
+  <ul id="tabs">
+    <li><a href="../seiten/pilot-werden.html">Pilot werden</a></li>
+    <li><a href="../seiten/verein.html">Verein</a></li>
+    <li><a href="../seiten/jugend.html">Jugend</a></li>
+    <li><a href="../seiten/streckenflug.html" class="current" aria-current="page">Streckenflug</a></li>
+    <li><a href="../seiten/werkstatt.html">Werkstatt</a></li>
+    <li><a href="../seiten/anflug.html">Anflug für Piloten</a></li>
+    <li><a href="../seiten/webcams.html">Webcams</a></li>
+    <li><a href="../seiten/mitfliegen.html">Mitfliegen</a></li>
+    <li><a href="../seiten/flugvorbereitung.html">Flugvorbereitung</a></li>
+  </ul>
+</header>
+
+<main>
+  <article class="article">
+    <a class="back" href="../index.html">← Zur Startseite</a>
+    <div data-e="e15" class="date">Leistungsflug</div>
+    <h1 data-e="e1">Streckenflug</h1>
+    <div class="sf-box" id="sf-box">
+      <div class="sf-kopf">
+        <div class="sf-jahre" role="tablist" aria-label="Saison wählen"></div>
+        <div class="sf-zahlen"><b class="sf-n">–</b> Flüge · <b class="sf-km">–</b> km</div>
+      </div>
+      <div class="sf-karte">
+        <canvas aria-label="Karte der Streckenflüge des LSV Regensburg"></canvas>
+        <div class="sf-leer">Strecken werden geladen …</div>
+        <div class="sf-info" aria-live="polite"></div>
+      </div>
+      <div class="sf-fuss"><span>Alle Streckenflüge unserer Pilotinnen und Piloten einer Saison · Daten: <a href="https://www.weglide.org/flight/map?club=LSV%2520Regensburg,145&amp;country=Deutschland,DE" target="_blank" rel="noopener">WeGlide</a></span><span class="sf-stand"></span></div>
+    </div><div class="bild-reihe"><div class="pic bild-block"><img data-e="b6ghw46" src="../bilder/Streckenflug/img-6082.jpg" alt=""></div><div class="pic bild-block"><img data-e="bzg3cav" src="../img/uploads/seiten-streckenflug-bzg3cav-mwj3x2ev.jpg" alt=""></div></div><p data-e="e2">Du willst mehr als nur eine Runde um den Flugplatz drehen? Dann ist Streckenfliegen genau dein Ding!<br>Mit unseren Einsitzern Discus und Ventus oder gemeinsam im Doppelsitzer DG geht es hoch- und weit hinaus. <br>Hunderte Kilometer durch die Luft gleiten, nur angetrieben von der Kraft der Natur, Thermik finden, Höhe gewinnen, die nächste Etappe planen und dabei immer neue Landschaften aus der Vogelperspektive entdecken.<br>Streckenfliegen verbindet Abenteuer, sportlichen Ehrgeiz und echte Erfolgserlebnisse. Jeder Flug ist anders, jede Herausforderung bringt dich weiter und jeder Kilometer macht stolz.<br>Sich weit vom Platz zu entfernen, kann anfangs natürlich beängstigend sein, aber keine Sorge! Erfahrene Streckenflieger begleiten dich gerne bei deinen ersten Überlandflügen, ob im Doppelsitzer oder ganz einfach im Teamflug.<br>Und wenn du nach deinem Schein noch mehr erreichen möchtest, warten spannende Wettbewerbe auf dich! Hier kannst du dich mit anderen Pilotinnen und Piloten messen, dein Wissen über Wetter und Flugtaktik vertiefen und lernen, im Team noch erfolgreicher unterwegs zu sein.<br>Neue Ziele, neue Herausforderungen und unvergessliche Momente am Himmel – wie weit dich deine Leidenschaft trägt, entscheidest du selbst!<br><br></p>
+    <div class="bild-reihe"><div class="pic bild-block"><img data-e="bzxc2ja" src="../img/uploads/seiten-streckenflug-bzxc2ja.jpg" alt=""></div><div class="pic bild-block"><img data-e="bg84ena" src="../bilder/Flugzeuge/Sonstige/img-1392.jpg" alt=""></div></div>
+
+    <h2 data-e="e3">Vereinsrekorde</h2><p data-e="e4">Michael Sommer flog von Oberhinkofen aus sehr oft Strecken von über 1.000&nbsp;km.</p>
+    
+
+    <h2 data-e="e5">Unsere Flüge</h2>
+    <p data-e="e6">Die meisten Streckenflüge unserer Pilotinnen und Piloten sind auf <a href="https://www.weglide.org/flight?airport=Oberhinkofen,152851&amp;club=LSV%2520Regensburg,145">WeGlide</a></p>
+
+    
+    <table class="ad">
+      <tbody>
+      
+      
+    </tbody></table>
+    <p data-e="e14" class="note"><br></p>
+  </article>
+</main>
+
+<script src="../js/himmel.js"></script>
+<script src="../js/streckenkarte.js"></script>
+<script>
+  const b = document.getElementById('menu-btn'), t = document.getElementById('tabs');
+  b.addEventListener('click', () => b.setAttribute('aria-expanded', t.classList.toggle('open')));
+</script>
+<script src="../js/editor-loader.js"></script>
+
+
+
+
+
+
+
+
+
+
+
+
+</body></html>

@@ -1,0 +1,139 @@
+/* Bildersammlung: Seite „Bilder“ und Auswahlfenster im Bearbeitungsmodus */
+.bs-app{margin-top:22px}
+.bs-app.bs-busy{cursor:progress}
+.bs-app.bs-busy .bs-raster{opacity:.6;pointer-events:none}
+
+/* Anmeldung */
+.bs-login{max-width:420px;margin:10px auto;display:flex;flex-direction:column;gap:12px;text-align:center}
+.bs-login h2{margin:0}
+.bs-login p{margin:0}
+.bs-login label{display:flex;flex-direction:column;gap:6px;text-align:left;font-weight:600}
+.bs-login input{font:inherit;padding:11px 14px;border-radius:12px;border:1.5px solid rgba(10,35,80,.25)}
+.bs-login .btn{align-self:center}
+.bs-schloss{font-size:38px;line-height:1}
+.bs-fehler{color:#c8102e;min-height:1.2em;font-weight:600}
+
+/* Leiste mit Ordnerpfad und Knöpfen */
+.bs-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.bs-knoepfe{display:flex;flex-wrap:wrap;gap:10px}
+.bs-knoepfe .btn{cursor:pointer;margin:0}
+.bs-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:700 18px Calibri,Carlito,Arial,sans-serif}
+.bs-pfad button{font:inherit;border:0;background:none;color:var(--blue-text,#0a2350);padding:4px 6px;border-radius:8px;cursor:pointer}
+.bs-pfad button:hover{background:rgba(10,35,80,.08)}
+.bs-pfad button:last-child{text-decoration:underline;text-underline-offset:4px}
+.bs-pfad span{opacity:.5}
+.bs-status{min-height:1.4em;margin:4px 0 10px;font-weight:600;color:#1f7a3a}
+.bs-status.bs-rot{color:#c8102e}
+
+/* Raster */
+.bs-zone{position:relative;min-height:220px;border-radius:18px}
+.bs-drop{position:absolute;inset:0;display:none;place-items:center;border:3px dashed var(--blue-text,#0a2350);border-radius:18px;
+  background:rgba(255,255,255,.85);font:700 24px Calibri,Carlito,Arial,sans-serif;color:var(--blue-text,#0a2350);pointer-events:none}
+.bs-zone.bs-ueber .bs-drop{display:grid}
+.bs-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.bs-kachel{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 24px -16px rgba(6,28,58,.55);transition:transform .2s}
+.bs-kachel:hover{transform:translateY(-3px)}
+.bs-bild,.bs-ordner{display:flex;flex-direction:column;width:100%;border:0;padding:0;background:none;color:inherit;text-decoration:none;cursor:pointer;font:inherit;text-align:left}
+.bs-bild img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eef6}
+.bs-bild span,.bs-ordner span:not(.bs-ico){padding:7px 10px 2px;font:600 13px/1.3 Calibri,Carlito,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-bild span{padding-bottom:9px}
+.bs-ordner{align-items:flex-start;aspect-ratio:auto;padding:18px 0 10px;background:linear-gradient(160deg,#eef4fb,#dce7f4)}
+.bs-ordner .bs-ico{font-size:46px;line-height:1;padding:0 12px}
+.bs-ordner span:not(.bs-ico){font-size:15px;padding-top:10px}
+.bs-ordner small{padding:0 10px;font-size:12px;opacity:.65}
+.bs-aktionen{position:absolute;top:8px;right:8px;display:flex;gap:6px;opacity:0;transition:opacity .2s}
+.bs-kachel:hover .bs-aktionen,.bs-kachel:focus-within .bs-aktionen{opacity:1}
+.bs-aktionen button{width:32px;height:32px;border-radius:50%;border:0;background:rgba(255,255,255,.95);cursor:pointer;font-size:15px;
+  box-shadow:0 4px 10px -4px rgba(0,0,0,.4)}
+.bs-aktionen button:hover{background:#fff;transform:scale(1.08)}
+@media (hover:none){.bs-aktionen{opacity:1}}
+.bs-leer{color:#3a5674}
+.bs-leer-gross{text-align:center;padding:40px 16px;border:2px dashed rgba(10,35,80,.2);border-radius:18px}
+.bs-leer-gross span{font-size:46px}
+.bs-leer-gross p{margin:6px 0}
+.bs-unten{display:flex;justify-content:flex-end;gap:18px;margin-top:22px}
+.bs-link{border:0;background:none;color:var(--blue-text,#0a2350);font:600 14px Calibri,Carlito,Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+
+/* Sortierung */
+.bs-sortierung{display:flex;align-items:center;gap:8px;font:600 14px Calibri,Carlito,Arial,sans-serif}
+.bs-sortierung select{font:inherit;padding:8px 10px;border-radius:999px;border:1.5px solid rgba(10,35,80,.25);background:#fff;color:#0a2350}
+.bs-tipp{margin:0 0 10px;font-size:13px;color:#3a5674;opacity:.85}
+@media (hover:none){.bs-tipp{display:none}}
+
+/* Datum unter dem Namen */
+.bs-bild small{padding:0 10px 9px;font:500 12px Calibri,Carlito,Arial,sans-serif;opacity:.7}
+.bs-bild span{padding-bottom:2px}
+
+/* Auswahl */
+.bs-wahl{position:absolute;top:8px;left:8px;z-index:3;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;
+  background:rgba(255,255,255,.92);box-shadow:0 3px 8px -3px rgba(0,0,0,.45);cursor:pointer;opacity:0;transition:opacity .15s}
+.bs-wahl input{width:18px;height:18px;margin:0;cursor:pointer;accent-color:#0a2350}
+.bs-kachel:hover .bs-wahl,.bs-wahl:focus-within,.bs-waehlen .bs-wahl,.bs-an .bs-wahl{opacity:1}
+@media (hover:none){.bs-wahl{opacity:1}}
+.bs-kachel.bs-an{outline:3px solid #0a2350;outline-offset:2px}
+.bs-kachel.bs-an .bs-bild img{opacity:.85}
+.bs-auswahl{position:sticky;top:76px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px;padding:10px 12px;
+  border-radius:16px;background:#0a2350;color:#fff;box-shadow:0 14px 30px -16px rgba(6,28,58,.8)}
+.bs-auswahl[hidden]{display:none}
+.bs-auswahl b{font:700 16px Calibri,Carlito,Arial,sans-serif;letter-spacing:.02em;margin-right:6px}
+.bs-auswahl button{font:600 14px Calibri,Carlito,Arial,sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.bs-auswahl button:hover{background:rgba(255,255,255,.14)}
+.bs-auswahl button.bs-rot{border-color:#ff8a8a;color:#ffd0d0}
+.bs-auswahl .bs-x-klein{margin-left:auto;width:32px;height:32px;padding:0}
+
+/* Ziehen in Ordner */
+.bs-bild-k{cursor:grab}
+.bs-gezogen{opacity:.45}
+.bs-zieht .bs-ordner-k,.bs-zieht .bs-pfad button{transition:transform .15s,box-shadow .15s}
+.bs-zieht .bs-ordner-k{box-shadow:0 0 0 2px rgba(10,35,80,.25)}
+.bs-ziel-an.bs-ordner-k{transform:scale(1.05);box-shadow:0 0 0 3px #0a2350,0 16px 30px -14px rgba(6,28,58,.7)}
+.bs-pfad .bs-ziel-an{background:#0a2350;color:#fff}
+
+/* Großansicht */
+.bs-gross{position:fixed;inset:0;z-index:9400;display:none;place-items:center;background:rgba(4,14,32,.88);padding:56px 64px 24px;
+  -webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.bs-gross.bs-offen{display:grid;animation:bs-auf .18s ease-out}
+@keyframes bs-auf{from{opacity:0}to{opacity:1}}
+html.bs-gross-offen{overflow:hidden}
+.bs-gross figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
+.bs-gross img{display:block;max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);background:#1b2b44}
+.bs-gross figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;color:#fff;font:500 14px Calibri,Carlito,Arial,sans-serif;text-align:center}
+.bs-gross figcaption b{font:700 17px Calibri,Carlito,Arial,sans-serif;letter-spacing:.02em}
+.bs-gross-info{opacity:.75}
+.bs-gross-knoepfe{display:flex;gap:8px}
+.bs-gross-knoepfe button{font:600 13px Calibri,Carlito,Arial,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.bs-gross-knoepfe button:hover{background:rgba(255,255,255,.15)}
+.bs-gross-x{position:absolute;top:14px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
+.bs-gross-pfeil{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:40px;line-height:1;cursor:pointer}
+.bs-gross-pfeil[hidden]{display:none}
+.bs-gross-x:hover,.bs-gross-pfeil:hover{background:rgba(255,255,255,.28)}
+.bs-links{left:10px}.bs-rechts{right:10px}
+@media (max-width:620px){.bs-gross{padding:56px 8px 16px}.bs-gross-pfeil{top:auto;bottom:14px;transform:none;width:44px;height:44px;font-size:30px}}
+
+/* Fenster „Passwort festlegen“ */
+.bs-modal{position:fixed;inset:0;z-index:9300;display:grid;place-items:center;background:rgba(6,20,45,.55);padding:16px}
+.bs-dialog{width:min(460px,100%);display:flex;flex-direction:column;gap:12px;background:#fff}
+.bs-dialog h2,.bs-dialog p{margin:0}
+.bs-dialog label{display:flex;flex-direction:column;gap:6px;font-weight:600}
+.bs-dialog select{font:inherit;padding:10px 13px;border-radius:12px;border:1.5px solid rgba(10,35,80,.25);background:#fff}
+.bs-dialog input{font:inherit;padding:10px 13px;border-radius:12px;border:1.5px solid rgba(10,35,80,.25)}
+.bs-dialog-knoepfe{display:flex;justify-content:flex-end;gap:10px}
+.bs-dialog-knoepfe .btn{margin:0;cursor:pointer}
+
+/* Auswahlfenster im Bearbeitungsmodus */
+.bs-waehler{width:min(860px,100%);display:flex;flex-direction:column;gap:10px}
+.bs-kopf{display:flex;justify-content:space-between;align-items:center}
+.bs-kopf h2{margin:0}
+.bs-x{border:0;background:#eef2f7;width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:15px}
+.bs-waehler .bs-raster{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}
+.bs-waehler .bs-bild,.bs-waehler .bs-ordner{border-radius:12px;overflow:hidden;background:#f3f6fa;box-shadow:0 6px 16px -12px rgba(6,28,58,.6)}
+.bs-waehler .bs-ordner{background:linear-gradient(160deg,#eef4fb,#dce7f4)}
+.bs-waehler .bs-bild:hover,.bs-waehler .bs-ordner:hover{outline:3px solid #0a2350}
+
+/* Auswahl „Woher kommt das Bild?“ */
+.bs-quelle{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.bs-quelle button{display:flex;flex-direction:column;align-items:center;gap:6px;padding:20px 12px;border-radius:14px;border:2px solid #dce5f0;background:#f6f9fc;
+  color:#0a2350;font:600 15px system-ui,sans-serif;cursor:pointer}
+.bs-quelle button:hover{border-color:#0a2350;background:#fff}
+.bs-quelle span{font-size:34px}
+@media (max-width:520px){.bs-quelle{grid-template-columns:1fr}.bs-raster{grid-template-columns:repeat(auto-fill,minmax(130px,1fr))}}

@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="de"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ausflug an den Münchner Flughafen – LSV Regensburg</title>
+<link rel="stylesheet" href="../css/stil.css">
+</head>
+<body class="artikel">
+
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<header id="topbar">
+  <a class="brand" href="../index.html" aria-label="LSV Regensburg – zur Startseite">
+    <img src="../img/wappen-lsv-regensburg.jpg" alt="Wappen des LSV Regensburg" hidden="" onload="this.hidden=false;this.nextElementSibling.setAttribute('hidden','')">
+    <svg class="shield" viewBox="0 0 44 52" aria-hidden="true">
+      <path d="M2 3h40v22c0 13-9 21-20 25C11 46 2 38 2 25Z" fill="#fff" stroke="#0f2c4c" stroke-width="2.5"></path>
+      <path d="M22 4v45" stroke="#c8102e" stroke-width="2"></path>
+      <text x="22" y="30" text-anchor="middle" font-family="Calibri,Carlito,Arial" font-weight="700" font-size="11" fill="#0f2c4c">LSV</text>
+    </svg>
+    <span class="name">LSV Regensburg e.V.</span>
+  </a>
+  <button id="menu-btn" aria-label="Menü öffnen" aria-expanded="false" aria-controls="tabs">
+    <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"></path></svg>
+  </button>
+  <!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->
+  <ul id="tabs">
+    <li><a href="../seiten/pilot-werden.html">Pilot werden</a></li>
+    <li><a href="../seiten/verein.html">Verein</a></li>
+    <li><a href="../seiten/jugend.html">Jugend</a></li>
+    <li><a href="../seiten/streckenflug.html">Streckenflug</a></li>
+    <li><a href="../seiten/werkstatt.html">Werkstatt</a></li>
+    <li><a href="../seiten/anflug.html">Anflug für Piloten</a></li>
+    <li><a href="../seiten/webcams.html">Webcams</a></li>
+    <li><a href="../seiten/mitfliegen.html">Mitfliegen</a></li>
+    <li><a href="../seiten/flugvorbereitung.html">Flugvorbereitung</a></li>
+  </ul>
+</header>
+
+<main>
+  <article class="article">
+    <a class="back" href="../index.html#aktuelles">← Zurück zu Aktuelles</a>
+    <div data-e="nxaswju-d" class="date">22.11.2026</div>
+    <h1 data-e="nxaswju-t">Ausflug an den Münchner Flughafen</h1>
+    <div class="pic placeholder"><img data-e="nxaswju-img" src="../img/aktuelles/ausflug-an-den-muenchner-flughafen-mws813aw.jpg" alt="" onerror="this.hidden=true" onload="this.parentElement.classList.remove('placeholder')"></div>
+
+    <p data-e="nxaswju-p1"><b>Flughafenluft schnuppern und einen Blick hinter die Kulissen werfen!</b><br>Am 22.11. ging es für unsere Jugend zum Münchner Flughafen. Auf dem Programm stand ein ganz besonderer Einblick in die Arbeit der Apron Control. Nach unserer Ankunft haben wir zunächst den Christkindlmarkt unsicher gemacht und uns mit Punsch, Wurstsemmeln und allerlei Leckereien gestärkt.<br>Anschließend ging es hoch hinaus auf den Tower, wo wir die Mitarbeiter der Apron Control bei ihrer spannenden Arbeit beobachten konnten. Ein echtes Highlight war dabei der Start eines A380, den wir aus nächster Nähe miterleben durften! Im Anschluss haben wir spontan noch bei der Ground Control vorbeigeschaut und weitere spannende Einblicke in den Flughafenbetrieb bekommen.<br>Bevor es wieder nach Hause ging, durfte natürlich ein letzter Abstecher zum Christkindlmarkt nicht fehlen. Ein rundum gelungener Ausflug mit interessanten Einblicken, jeder Menge Luftfahrt und einer tollen gemeinsamen Zeit!</p><div class="bild-reihe"><div class="pic bild-block"><img data-e="bxvugak" src="../bilder/Jugend/img-8473.jpg" alt=""></div><div class="pic bild-block"><img data-e="bgcsbqv" src="../bilder/Jugend/img-8427.jpg" alt=""></div></div>
+
+  </article>
+</main>
+
+<script src="../js/himmel.js"></script>
+<script>
+  const b = document.getElementById('menu-btn'), t = document.getElementById('tabs');
+  b.addEventListener('click', () => b.setAttribute('aria-expanded', t.classList.toggle('open')));
+</script>
+<script src="../js/editor-loader.js"></script>
+
+
+
+</body></html>
