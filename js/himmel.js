@@ -1,7 +1,7 @@
 /* =====================================================================
    Wolkenhimmel (WebGL) – wird auf allen Seiten verwendet.
-   Benötigt ein <canvas id="sky"> im Dokument. Die Wolken ziehen beim
-   Scrollen von links nach rechts und treiben langsam weiter.
+   Benötigt ein <canvas id="sky"> im Dokument. Die Wolken stehen still
+   (keine Animation).
    ===================================================================== */
 (() => {
 const VS = `
@@ -212,26 +212,20 @@ void main(){
       canvas.width = Math.round(innerWidth * s);
       canvas.height = Math.round(innerHeight * s);
       gl.viewport(0, 0, canvas.width, canvas.height);
-      lastScroll = -1;
     };
-    let lastScroll = -1, lastDraw = 0, lost = false;
-    canvas.addEventListener('webglcontextlost', e => { e.preventDefault(); lost = true; });
-    addEventListener('resize', resize);
-    resize();
-    const drawSky = (t) => {
-      if (lost) return; // Fallback: CSS-Farbverlauf des Canvas bleibt sichtbar
-      const sc = scrollY;
-      // nur neu zeichnen, wenn gescrollt wurde – sonst max. 15x/s für das langsame Treiben
-      if (sc === lastScroll && (reduceMotion || t - lastDraw < 66)) return;
-      lastScroll = sc; lastDraw = t;
+    // Statischer Himmel: einmal zeichnen, bei Größenänderung neu – keine Bewegung beim Scrollen oder mit der Zeit
+    let lost = false;
+    canvas.addEventListener("webglcontextlost", e => { e.preventDefault(); lost = true; });
+    const drawSky = () => {
+      if (lost) return; // Fallback: CSS-Farbverlauf bleibt sichtbar
       gl.uniform2f(uRes, canvas.width, canvas.height);
-      gl.uniform1f(uScroll, sc / innerHeight);
-      gl.uniform1f(uTime, reduceMotion ? 0 : t / 1000);
+      gl.uniform1f(uScroll, 0);
+      gl.uniform1f(uTime, 0);
       gl.drawArrays(gl.TRIANGLES, 0, 3);
       // nach dem ersten fertigen Bild weich einblenden (siehe #sky.ready in stil.css)
-      if (!canvas.classList.contains('ready')) requestAnimationFrame(() => canvas.classList.add('ready'));
+      if (!canvas.classList.contains("ready")) requestAnimationFrame(() => canvas.classList.add("ready"));
     };
-
-  const loop = (t) => { drawSky(t); requestAnimationFrame(loop); };
-  requestAnimationFrame(loop);
+    addEventListener("resize", () => { resize(); drawSky(); });
+    resize();
+    drawSky();
 })();
