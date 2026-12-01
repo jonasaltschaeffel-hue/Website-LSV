@@ -136,6 +136,9 @@ h2{font-size:clamp(36px,4.8vw,58px);margin-bottom:14px}
 .news-card h3{font-size:25px}
 .news-card p{font-size:16px;font-weight:500}
 .news-card .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
+/* Artikel-Karten gemeinsam gestaltet (Bearbeitungsmodus „🎨 Artikel-Karten“ setzt die --k-Werte am Bereich) */
+.news[style] > .news-card{background:var(--k-bg,rgba(10,35,80,.16));color:var(--k-text,#fff);border-radius:var(--k-radius,18px);
+  box-shadow:var(--k-shadow,0 14px 34px -18px rgba(6,28,58,.7));text-align:var(--k-align,left);text-shadow:var(--k-tshadow,var(--shadow))}
 /* Bild-Platzhalter, solange noch kein Foto hinterlegt ist */
 .pic.placeholder{background:linear-gradient(160deg,#2f6fc0 0%,#6aa5e3 55%,#cfe3f5 100%);display:grid;place-items:center}
 .pic.placeholder::after{content:"Bild folgt";font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.9)}

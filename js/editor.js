@@ -75,11 +75,14 @@
     'color': /^(#[0-9a-fA-F]{3,8}|rgba?\([\d ,.%]+\))$/, 'font-weight': /^(normal|bold|[1-9]00)$/,
     'font-style': /^(normal|italic)$/, 'text-align': /^(left|right|center|justify)$/, 'text-decoration': /^(none|underline)$/
   };
-  // Kacheln (.tile) der Startseite: nur diese Angaben dürfen als Gestaltung gespeichert werden
-  const FARBE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d ,.%]+\))$/;
+  // Gestaltung von Kacheln, Karten und Abschnitten der Startseite: nur diese Angaben dürfen gespeichert werden
+  const FARBE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d ,.%]+\))$/, RADIUS = /^\d{1,2}px$/, AUSR = /^(left|center)$/;
+  const SCHATTEN_RE = /^0 \d{1,2}px \d{1,2}px -?\d{1,2}px rgba\([\d ,.]+\)$/;
   const KACHEL_RULES = {
-    'background-color': FARBE, 'color': FARBE, 'border-radius': /^\d{1,2}px$/, 'padding': /^\d{1,2}px( \d{1,2}px){0,3}$/,
-    'border-top': /^(0|none)$/, 'text-align': /^(left|center)$/, 'box-shadow': /^0 \d{1,2}px \d{1,2}px -?\d{1,2}px rgba\([\d ,.]+\)$/
+    'background-color': FARBE, 'color': FARBE, 'border-radius': RADIUS, 'padding': /^\d{1,2}px( \d{1,2}px){0,3}$/,
+    'border-top': /^(0|none)$/, 'text-align': AUSR, 'box-shadow': SCHATTEN_RE, 'text-shadow': /^none$/,
+    // Artikel-Karten gemeinsam (am Bereich .news, ausgewertet in css/stil.css)
+    '--k-bg': FARBE, '--k-text': FARBE, '--k-radius': RADIUS, '--k-shadow': SCHATTEN_RE, '--k-align': AUSR, '--k-tshadow': /^none$/
   };
   const cleanStyle = (s, rules = STYLE_RULES) => (s || '').split(';').map(d => d.split(':')).filter(p => p.length >= 2)
     .map(([k, ...v]) => [k.trim().toLowerCase(), v.join(':').trim()])
@@ -192,7 +195,7 @@
     go.type = 'button'; go.className = 'lsv-go lsv-ui'; go.textContent = 'Öffnen ↗';
     go.title = 'Diese Seite öffnen';
     go.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); location.href = a.href; });
-    if (a.classList.contains('news-card')) { a.style.position = 'relative'; a.appendChild(go); }
+    if (a.classList.contains('news-card')) { a.classList.add('lsv-rel'); a.appendChild(go); }
     else a.after(go);
   });
 
@@ -355,7 +358,7 @@
     else if (op.type === 'klassen'){ t.classList.remove(...op.weg); if (op.dazu) t.classList.add(op.dazu); if (!t.className) t.removeAttribute('class'); }
     else if (op.type === 'size'){ SIZES.forEach(c => t.classList.remove(c)); if (op.cls) t.classList.add(op.cls); }
     else if (op.type === 'stil'){
-      if (!t.classList.contains('tile')) throw new Error('Gestaltung ist nur für Kacheln möglich.');
+      if (!t.matches('.tile, #fleet > .news-card, .news, section > .card')) throw new Error('Gestaltung ist hier nicht möglich.');
       const st = cleanStyle(op.style, KACHEL_RULES);
       if (st) t.setAttribute('style', st); else t.removeAttribute('style');
     }
@@ -585,7 +588,7 @@
     if (act === 'del'){ if (confirm('Diesen Bereich entfernen?')) doOp(info, {type: 'remove', path: info.path}); }
     else if (act === 'up' || act === 'down') doOp(info, {type: act, path: info.path});
     else if (act === 'line') doOp(info, {type: 'toggle', cls: 'ohne-linie', path: info.path});
-    else if (act === 'kachel') kachelGestalten(info);
+    else if (act === 'kachel') kachelGestalten(info.block, 'tile');
     else if (act === 'add') showAddMenu(info);
     else if (act === 'size'){ if (a.dataset.c !== sizeOf(info.block)) doOp(info, {type: 'size', cls: a.dataset.c, path: info.path}); }
     else if (act === 'join'){ if (canJoin(info.block)) doOp(info, {type: 'join', path: info.path}); }
@@ -595,48 +598,73 @@
     }
   });
 
-  /* ---------------- Kacheln gestalten (Startseite: .tile in Verein, Pilot werden, Streckenflug …) ----------------
+  /* ---------------- Gestalten: Kacheln, Flugzeug-Karten, Artikel-Karten und Abschnitte der Startseite ----------------
      Hintergrund mit Deckkraft, Schriftfarbe, Ecken, Schatten, Ausrichtung. Vorschau sofort, gespeichert wird
-     beim „Übernehmen“ als Stil der Kachel (erlaubte Angaben: KACHEL_RULES). */
+     beim „Übernehmen“ als geprüfter Stil (erlaubte Angaben: KACHEL_RULES).
+     - Kachel (.tile) und Flugzeug-Karte (#fleet > .news-card): einzeln oder alle im Bereich
+     - Artikel-Karten: immer alle gemeinsam (Stil am Bereich .news, als --k-Variablen, siehe css/stil.css),
+       weil die Karten bei jeder neuen Meldung neu erzeugt werden
+     - Abschnitt (section > .card): Knopf „🎨 Abschnitt“ oben rechts */
   let kachelOffen = false;
   const hex2 = n => (+n).toString(16).padStart(2, '0');
-  const zuHex = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c || ''); return m ? '#' + hex2(m[1]) + hex2(m[2]) + hex2(m[3]) : ''; };
+  const zuHex = c => {
+    c = (c || '').trim();
+    if (/^#[0-9a-f]{6}$/i.test(c)) return c.toLowerCase();
+    const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c); return m ? '#' + hex2(m[1]) + hex2(m[2]) + hex2(m[3]) : '';
+  };
   const deckkraft = c => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c || ''); return m ? Math.round(+m[1] * 100) : 100; };
   const mitDeckkraft = (hex, a) => {
     if (a >= 100) return hex;
     const n = parseInt(hex.slice(1), 16);
     return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a / 100})`;
   };
-  const kachelStil = s => [
-    s.bg && `background-color: ${mitDeckkraft(s.bg, s.alpha)}`,
-    s.bg && 'padding: 16px 18px',
-    s.bg && 'border-top: 0',
-    s.farbe && `color: ${s.farbe}`,
-    s.ecken && `border-radius: ${s.ecken}px`,
-    s.schatten && 'box-shadow: 0 12px 28px -14px rgba(6, 28, 58, 0.55)',
-    s.mitte && 'text-align: center'
-  ].filter(Boolean).join('; ');
-  const kachelLesen = t => ({
-    bg: zuHex(t.style.backgroundColor), alpha: deckkraft(t.style.backgroundColor), farbe: zuHex(t.style.color),
-    ecken: parseInt(t.style.borderRadius) || 0, schatten: !!t.style.boxShadow && t.style.boxShadow !== 'none', mitte: t.style.textAlign === 'center'
-  });
+  const dunkel = hex => { const n = parseInt(hex.slice(1), 16); return (0.299 * (n >> 16) + 0.587 * ((n >> 8) & 255) + 0.114 * (n & 255)) < 140; };
+  const SCHATTEN = '0 12px 28px -14px rgba(6, 28, 58, 0.55)';
+  const GESTALT = {
+    tile:      {titel: 'Kachel gestalten', alle: 'Für alle Kacheln dieses Bereichs', geschwister: '.tile', polster: '16px 18px', ohneLinie: true},
+    karte:     {titel: 'Flugzeug-Karte gestalten', alle: 'Für alle Flugzeug-Karten', geschwister: '.news-card'},
+    artikel:   {titel: 'Artikel-Karten gestalten', hinweis: 'Gilt für alle Artikel-Karten der Startseite – auch für neue Meldungen.', vars: true},
+    abschnitt: {titel: 'Abschnitt gestalten', polster: '24px 28px'}
+  };
+  const kachelStil = (s, art) => {
+    const g = GESTALT[art];
+    if (g.vars) return [
+      s.bg && `--k-bg: ${mitDeckkraft(s.bg, s.alpha)}`, s.farbe && `--k-text: ${s.farbe}`, s.farbe && dunkel(s.farbe) && '--k-tshadow: none',
+      s.ecken && `--k-radius: ${s.ecken}px`, s.schatten && `--k-shadow: ${SCHATTEN}`, s.mitte && '--k-align: center'
+    ].filter(Boolean).join('; ');
+    return [
+      s.bg && `background-color: ${mitDeckkraft(s.bg, s.alpha)}`,
+      s.bg && g.polster && `padding: ${g.polster}`,
+      s.bg && g.ohneLinie && 'border-top: 0',
+      s.farbe && `color: ${s.farbe}`, s.farbe && dunkel(s.farbe) && 'text-shadow: none',
+      s.ecken && `border-radius: ${s.ecken}px`, s.schatten && `box-shadow: ${SCHATTEN}`, s.mitte && 'text-align: center'
+    ].filter(Boolean).join('; ');
+  };
+  const kachelLesen = (t, art) => {
+    const v = GESTALT[art].vars, wert = (p, k) => v ? t.style.getPropertyValue(k).trim() : t.style[p];
+    const bg = wert('backgroundColor', '--k-bg'), sh = wert('boxShadow', '--k-shadow');
+    return {bg: zuHex(bg), alpha: deckkraft(bg), farbe: zuHex(wert('color', '--k-text')), ecken: parseInt(wert('borderRadius', '--k-radius')) || 0,
+      schatten: !!sh && sh !== 'none', mitte: wert('textAlign', '--k-align') === 'center'};
+  };
 
-  function kachelGestalten(info){
-    const t = info.block, s = kachelLesen(t);
+  function kachelGestalten(t, art){
+    if (kachelOffen) return;
+    const g = GESTALT[art], s = kachelLesen(t, art);
     const p = document.createElement('div');
     p.className = 'lsv-kachel lsv-ui';
-    p.innerHTML = `<h4>🎨 Kachel gestalten</h4>
+    p.innerHTML = `<h4>🎨 ${g.titel}</h4>${g.hinweis ? `<small>${g.hinweis}</small>` : ''}
       <label>Hintergrund <span><input type="color" data-k="bg"><button type="button" data-k="bg-weg" title="Kein Hintergrund">kein</button></span></label>
       <label>Deckkraft <span><input type="range" min="10" max="100" step="5" data-k="alpha"><output data-k="alpha-w"></output></span></label>
       <label>Schriftfarbe <span><input type="color" data-k="farbe"><button type="button" data-k="farbe-weg" title="Standardfarbe">Standard</button></span></label>
-      <label>Ecken <select data-k="ecken"><option value="0">eckig</option><option value="8">leicht rund</option><option value="16">rund</option><option value="28">sehr rund</option></select></label>
+      <label>Ecken <select data-k="ecken"><option value="0">${art === 'artikel' ? 'Standard' : 'eckig'}</option><option value="8">leicht rund</option><option value="16">rund</option><option value="28">sehr rund</option></select></label>
       <label class="lsv-kachel-check"><input type="checkbox" data-k="schatten"> Schatten</label>
       <label class="lsv-kachel-check"><input type="checkbox" data-k="mitte"> Text mittig</label>
-      <label class="lsv-kachel-check"><input type="checkbox" data-k="alle"> Für alle Kacheln dieses Bereichs</label>
+      ${g.alle ? `<label class="lsv-kachel-check"><input type="checkbox" data-k="alle"> ${g.alle}</label>` : ''}
       <div class="lsv-kachel-btns"><button type="button" data-k="reset">Zurücksetzen</button><button type="button" data-k="x">Abbrechen</button><button type="button" data-k="ok" class="lsv-ok">Übernehmen</button></div>`;
     document.body.appendChild(p);
     const q = k => p.querySelector(`[data-k="${k}"]`);
-    const geschwister = () => [...t.parentElement.children].filter(k => k.matches('.tile'));
+    const alle = () => !!(q('alle') && q('alle').checked);
+    const geschwister = () => g.geschwister ? [...t.parentElement.children].filter(k => k.matches(g.geschwister)) : [t];
     const vorherAlle = new Map(geschwister().map(k => [k, k.getAttribute('style')]));
     const setze = (el, st) => { if (st) el.setAttribute('style', st); else el.removeAttribute('style'); };
     const zeigen = () => {
@@ -644,9 +672,9 @@
       q('alpha').disabled = !s.bg; q('farbe').value = s.farbe || '#0f2c4c';
       q('ecken').value = String([0, 8, 16, 28].reduce((a, b) => Math.abs(b - s.ecken) < Math.abs(a - s.ecken) ? b : a));
       q('schatten').checked = s.schatten; q('mitte').checked = s.mitte;
-      // Vorschau: nur diese Kachel oder alle im Bereich
+      // Vorschau: nur dieses Element oder alle im Bereich
       vorherAlle.forEach((st, k) => setze(k, st));
-      (q('alle').checked ? geschwister() : [t]).forEach(k => setze(k, kachelStil(s)));
+      (alle() ? geschwister() : [t]).forEach(k => setze(k, kachelStil(s, art)));
     };
     const zu = () => { p.remove(); kachelOffen = false; removeEventListener('keydown', esc, true); };
     const abbrechen = () => { vorherAlle.forEach((st, k) => setze(k, st)); zu(); };
@@ -668,24 +696,42 @@
       else if (k === 'reset') Object.assign(s, {bg: '', alpha: 100, farbe: '', ecken: 0, schatten: false, mitte: false});
       else if (k === 'x') return abbrechen();
       else if (k === 'ok'){
-        const st = kachelStil(s), ziele = q('alle').checked ? geschwister() : [t];
+        const st = kachelStil(s, art), ziele = alle() ? geschwister() : [t];
         vorherAlle.forEach((v, el) => setze(el, v));          // Ausgangszustand, damit Rückgängig ihn kennt
         zu();
         ziele.forEach(el => {
           if ((el.getAttribute('style') || '') === st) return;
-          const i = blockInfo(el); if (i) doOp(i, {type: 'stil', path: i.path, style: st});
+          const i = pfadIn(el);
+          if (i) doOp(i, {type: 'stil', path: i.path, style: st}); else toast('Dieser Bereich lässt sich nicht speichern.', true);
         });
         return;
       }
       zeigen();
     });
     zeigen();
-    // unter der Kachel anzeigen (oder darüber, wenn unten kein Platz ist)
-    const r = t.getBoundingClientRect();
-    const oben = r.bottom + p.offsetHeight + 12 > innerHeight && r.top > p.offsetHeight + 12;
-    p.style.top = (scrollY + (oben ? r.top - p.offsetHeight - 8 : r.bottom + 8)) + 'px';
+    // unter dem Element anzeigen, sonst darüber; nie unter der Werkzeugleiste unten
+    const r = t.getBoundingClientRect(), unten = Math.min(innerHeight, bar.getBoundingClientRect().top) - 8;
+    let top = r.bottom + 8;
+    if (top + p.offsetHeight > unten) top = r.top - p.offsetHeight - 8;
+    top = Math.max(70, Math.min(top, unten - p.offsetHeight));
+    p.style.top = (scrollY + top) + 'px';
     p.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - p.offsetWidth - 8)) + 'px';
     kachelOffen = true; hideBlockBar();
+  }
+
+  // Knöpfe für Karten und Abschnitte (nur Startseite; Kacheln laufen über die Blockleiste)
+  if (rel === 'index.html'){
+    const knopf = (text, titel, ziel, art, wohin) => {
+      const b = document.createElement('button');
+      b.type = 'button'; b.className = 'lsv-gestalt-knopf lsv-ui'; b.textContent = text; b.title = titel;
+      b.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); kachelGestalten(ziel, art); });
+      wohin.appendChild(b);
+    };
+    document.querySelectorAll('main section > .card').forEach(c => { c.classList.add('lsv-rel'); knopf('🎨 Abschnitt', 'Diesen Abschnitt gestalten: Hintergrund, Schriftfarbe, Ecken …', c, 'abschnitt', c); });
+    document.querySelectorAll('main #fleet > .news-card').forEach(a => { a.classList.add('lsv-rel'); knopf('🎨 Karte', 'Diese Flugzeug-Karte gestalten', a, 'karte', a); });
+    document.querySelectorAll('main section > .card > .news:not(#fleet)').forEach(n => n.querySelectorAll(':scope > .news-card').forEach(a => {
+      a.classList.add('lsv-rel'); knopf('🎨 Artikel-Karten', 'Alle Artikel-Karten gemeinsam gestalten', n, 'artikel', a);
+    }));
   }
 
   /* ---------------- Bilder in Artikeln: ziehen, einrasten, Größe per Ecke ----------------
@@ -1255,7 +1301,7 @@
     const slug = (a.getAttribute('href') || '').split('/').pop().replace(/\.html$/, '');
     if (!slug) return;
     a.title = '';
-    a.style.position = 'relative';
+    a.classList.add('lsv-rel');
     const k = document.createElement('button');
     k.type = 'button'; k.className = 'lsv-karte-btn lsv-ui'; k.textContent = '✎ Karte bearbeiten';
     k.addEventListener('click', ev => { ev.preventDefault(); ev.stopPropagation(); karteBearbeiten(slug); });
