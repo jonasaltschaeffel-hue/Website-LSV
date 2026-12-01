@@ -75,9 +75,15 @@
     'color': /^(#[0-9a-fA-F]{3,8}|rgba?\([\d ,.%]+\))$/, 'font-weight': /^(normal|bold|[1-9]00)$/,
     'font-style': /^(normal|italic)$/, 'text-align': /^(left|right|center|justify)$/, 'text-decoration': /^(none|underline)$/
   };
-  const cleanStyle = s => (s || '').split(';').map(d => d.split(':')).filter(p => p.length >= 2)
+  // Kacheln (.tile) der Startseite: nur diese Angaben dürfen als Gestaltung gespeichert werden
+  const FARBE = /^(#[0-9a-fA-F]{3,8}|rgba?\([\d ,.%]+\))$/;
+  const KACHEL_RULES = {
+    'background-color': FARBE, 'color': FARBE, 'border-radius': /^\d{1,2}px$/, 'padding': /^\d{1,2}px( \d{1,2}px){0,3}$/,
+    'border-top': /^(0|none)$/, 'text-align': /^(left|center)$/, 'box-shadow': /^0 \d{1,2}px \d{1,2}px -?\d{1,2}px rgba\([\d ,.]+\)$/
+  };
+  const cleanStyle = (s, rules = STYLE_RULES) => (s || '').split(';').map(d => d.split(':')).filter(p => p.length >= 2)
     .map(([k, ...v]) => [k.trim().toLowerCase(), v.join(':').trim()])
-    .filter(([k, v]) => STYLE_RULES[k] && STYLE_RULES[k].test(v)).map(([k, v]) => `${k}: ${v}`).join('; ');
+    .filter(([k, v]) => rules[k] && rules[k].test(v)).map(([k, v]) => `${k}: ${v}`).join('; ');
   const ALLOWED = new Set(['B', 'STRONG', 'I', 'EM', 'U', 'BR', 'SMALL', 'SPAN', 'A', 'SUP', 'SUB']);
   const DROP = new Set(['SCRIPT', 'STYLE', 'IFRAME', 'OBJECT', 'EMBED', 'SVG', 'MATH', 'FORM', 'INPUT', 'TEXTAREA', 'IMG']);
   function sanitize(html){
@@ -193,7 +199,7 @@
   /* ---------------- Formatleiste ---------------- */
   const FONTS = [
     ['', 'Standard'], 
-    ['Calibri, Arial, sans-serif', 'Calibri'], ['Arial, Helvetica, sans-serif', 'Arial'], ['Verdana, sans-serif', 'Verdana'], ['Georgia, serif', 'Georgia'],
+    ['Calibri, Carlito, Arial, sans-serif', 'Calibri'], ['Arial, Helvetica, sans-serif', 'Arial'], ['Verdana, sans-serif', 'Verdana'], ['Georgia, serif', 'Georgia'],
     ['"Times New Roman", serif', 'Times New Roman'], ['"Courier New", monospace', 'Courier New']
   ];
   const fmt = document.createElement('div');
@@ -348,6 +354,11 @@
     else if (op.type === 'toggle') t.classList.toggle(op.cls);
     else if (op.type === 'klassen'){ t.classList.remove(...op.weg); if (op.dazu) t.classList.add(op.dazu); if (!t.className) t.removeAttribute('class'); }
     else if (op.type === 'size'){ SIZES.forEach(c => t.classList.remove(c)); if (op.cls) t.classList.add(op.cls); }
+    else if (op.type === 'stil'){
+      if (!t.classList.contains('tile')) throw new Error('Gestaltung ist nur für Kacheln möglich.');
+      const st = cleanStyle(op.style, KACHEL_RULES);
+      if (st) t.setAttribute('style', st); else t.removeAttribute('style');
+    }
     else if (op.type === 'join'){
       // Bild mit dem nächsten Bild nebeneinander stellen (Bildreihe)
       const n = sib(t, 1); if (!n) return;
@@ -470,6 +481,7 @@
           if (prevStyle) target.setAttribute('style', prevStyle); else target.removeAttribute('style');
           if (prevSize) target.classList.add(prevSize);
         }
+        else if (op.type === 'stil'){ if (prevStyle) target.setAttribute('style', prevStyle); else target.removeAttribute('style'); }
         else if (op.type === 'teilen'){
           // Absatz wieder zusammenfügen
           if (created){ target.innerHTML = prevHtml; target.className = prevClass; created.remove(); dirty.delete(created.dataset.e); markDirty(target); }
@@ -508,6 +520,7 @@
     <button type="button" data-a="up" title="Nach oben">↑</button>
     <button type="button" data-a="down" title="Nach unten">↓</button>
     <button type="button" data-a="line" title="Trennlinie an/aus">┄</button>
+    <button type="button" data-a="kachel" title="Kachel gestalten: Hintergrund, Schriftfarbe, Ecken …">🎨 Kachel</button>
     <span class="lsv-imgtools">
       <span class="lsv-sep"></span>
       <button type="button" data-a="size" data-c="bild-s" title="Bild klein">S</button>
@@ -554,13 +567,14 @@
     bb.style.top = (r.top + scrollY - 34) + 'px';
     bb.style.left = Math.max(8, r.right + scrollX - bb.offsetWidth) + 'px';
     bb.querySelector('[data-a="line"]').style.display = info.block.matches('.tile, table') ? '' : 'none';
+    bb.querySelector('[data-a="kachel"]').style.display = info.block.matches('.tile') ? '' : 'none';
     bb.querySelector('[data-a="del"]').disabled = isProtected(info.block);
     bb.querySelector('[data-a="up"]').disabled = !sib(info.block, -1) || isProtected(sib(info.block, -1));
     bb.querySelector('[data-a="down"]').disabled = !sib(info.block, 1) || isProtected(sib(info.block, 1));
   }
   document.addEventListener('mouseover', ev => {
-    if (ev.target.closest('.lsv-blockbar, .lsv-addmenu, .lsv-format, .lsv-bar, .lsv-modal')) return;
-    if (ziehtGerade) return;
+    if (ev.target.closest('.lsv-blockbar, .lsv-addmenu, .lsv-format, .lsv-bar, .lsv-modal, .lsv-kachel')) return;
+    if (ziehtGerade || kachelOffen) return;
     const info = blockInfo(ev.target);
     if (info){ showBlockBar(info); griffFuer(info); }
   });
@@ -571,6 +585,7 @@
     if (act === 'del'){ if (confirm('Diesen Bereich entfernen?')) doOp(info, {type: 'remove', path: info.path}); }
     else if (act === 'up' || act === 'down') doOp(info, {type: act, path: info.path});
     else if (act === 'line') doOp(info, {type: 'toggle', cls: 'ohne-linie', path: info.path});
+    else if (act === 'kachel') kachelGestalten(info);
     else if (act === 'add') showAddMenu(info);
     else if (act === 'size'){ if (a.dataset.c !== sizeOf(info.block)) doOp(info, {type: 'size', cls: a.dataset.c, path: info.path}); }
     else if (act === 'join'){ if (canJoin(info.block)) doOp(info, {type: 'join', path: info.path}); }
@@ -579,6 +594,99 @@
       if (a.dataset.c !== floatOf(info.block)) doOp(info, {type: 'place', path: info.path, to: info.path[0], align: a.dataset.c});
     }
   });
+
+  /* ---------------- Kacheln gestalten (Startseite: .tile in Verein, Pilot werden, Streckenflug …) ----------------
+     Hintergrund mit Deckkraft, Schriftfarbe, Ecken, Schatten, Ausrichtung. Vorschau sofort, gespeichert wird
+     beim „Übernehmen“ als Stil der Kachel (erlaubte Angaben: KACHEL_RULES). */
+  let kachelOffen = false;
+  const hex2 = n => (+n).toString(16).padStart(2, '0');
+  const zuHex = c => { const m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)/.exec(c || ''); return m ? '#' + hex2(m[1]) + hex2(m[2]) + hex2(m[3]) : ''; };
+  const deckkraft = c => { const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(c || ''); return m ? Math.round(+m[1] * 100) : 100; };
+  const mitDeckkraft = (hex, a) => {
+    if (a >= 100) return hex;
+    const n = parseInt(hex.slice(1), 16);
+    return `rgba(${n >> 16}, ${(n >> 8) & 255}, ${n & 255}, ${a / 100})`;
+  };
+  const kachelStil = s => [
+    s.bg && `background-color: ${mitDeckkraft(s.bg, s.alpha)}`,
+    s.bg && 'padding: 16px 18px',
+    s.bg && 'border-top: 0',
+    s.farbe && `color: ${s.farbe}`,
+    s.ecken && `border-radius: ${s.ecken}px`,
+    s.schatten && 'box-shadow: 0 12px 28px -14px rgba(6, 28, 58, 0.55)',
+    s.mitte && 'text-align: center'
+  ].filter(Boolean).join('; ');
+  const kachelLesen = t => ({
+    bg: zuHex(t.style.backgroundColor), alpha: deckkraft(t.style.backgroundColor), farbe: zuHex(t.style.color),
+    ecken: parseInt(t.style.borderRadius) || 0, schatten: !!t.style.boxShadow && t.style.boxShadow !== 'none', mitte: t.style.textAlign === 'center'
+  });
+
+  function kachelGestalten(info){
+    const t = info.block, s = kachelLesen(t);
+    const p = document.createElement('div');
+    p.className = 'lsv-kachel lsv-ui';
+    p.innerHTML = `<h4>🎨 Kachel gestalten</h4>
+      <label>Hintergrund <span><input type="color" data-k="bg"><button type="button" data-k="bg-weg" title="Kein Hintergrund">kein</button></span></label>
+      <label>Deckkraft <span><input type="range" min="10" max="100" step="5" data-k="alpha"><output data-k="alpha-w"></output></span></label>
+      <label>Schriftfarbe <span><input type="color" data-k="farbe"><button type="button" data-k="farbe-weg" title="Standardfarbe">Standard</button></span></label>
+      <label>Ecken <select data-k="ecken"><option value="0">eckig</option><option value="8">leicht rund</option><option value="16">rund</option><option value="28">sehr rund</option></select></label>
+      <label class="lsv-kachel-check"><input type="checkbox" data-k="schatten"> Schatten</label>
+      <label class="lsv-kachel-check"><input type="checkbox" data-k="mitte"> Text mittig</label>
+      <label class="lsv-kachel-check"><input type="checkbox" data-k="alle"> Für alle Kacheln dieses Bereichs</label>
+      <div class="lsv-kachel-btns"><button type="button" data-k="reset">Zurücksetzen</button><button type="button" data-k="x">Abbrechen</button><button type="button" data-k="ok" class="lsv-ok">Übernehmen</button></div>`;
+    document.body.appendChild(p);
+    const q = k => p.querySelector(`[data-k="${k}"]`);
+    const geschwister = () => [...t.parentElement.children].filter(k => k.matches('.tile'));
+    const vorherAlle = new Map(geschwister().map(k => [k, k.getAttribute('style')]));
+    const setze = (el, st) => { if (st) el.setAttribute('style', st); else el.removeAttribute('style'); };
+    const zeigen = () => {
+      q('bg').value = s.bg || '#ffffff'; q('alpha').value = s.alpha; q('alpha-w').textContent = s.alpha + ' %';
+      q('alpha').disabled = !s.bg; q('farbe').value = s.farbe || '#0f2c4c';
+      q('ecken').value = String([0, 8, 16, 28].reduce((a, b) => Math.abs(b - s.ecken) < Math.abs(a - s.ecken) ? b : a));
+      q('schatten').checked = s.schatten; q('mitte').checked = s.mitte;
+      // Vorschau: nur diese Kachel oder alle im Bereich
+      vorherAlle.forEach((st, k) => setze(k, st));
+      (q('alle').checked ? geschwister() : [t]).forEach(k => setze(k, kachelStil(s)));
+    };
+    const zu = () => { p.remove(); kachelOffen = false; removeEventListener('keydown', esc, true); };
+    const abbrechen = () => { vorherAlle.forEach((st, k) => setze(k, st)); zu(); };
+    const esc = ev => { if (ev.key === 'Escape'){ ev.preventDefault(); ev.stopPropagation(); abbrechen(); } };
+    addEventListener('keydown', esc, true);
+    p.addEventListener('input', ev => {
+      const k = ev.target.dataset.k;
+      if (k === 'bg') s.bg = ev.target.value;
+      else if (k === 'alpha') s.alpha = +ev.target.value;
+      else if (k === 'farbe') s.farbe = ev.target.value;
+      else if (k === 'ecken') s.ecken = +ev.target.value;
+      else if (k === 'schatten' || k === 'mitte') s[k] = ev.target.checked;
+      zeigen();
+    });
+    p.addEventListener('click', ev => {
+      const k = ev.target.dataset && ev.target.dataset.k; if (!k) return;
+      if (k === 'bg-weg'){ s.bg = ''; s.alpha = 100; }
+      else if (k === 'farbe-weg') s.farbe = '';
+      else if (k === 'reset') Object.assign(s, {bg: '', alpha: 100, farbe: '', ecken: 0, schatten: false, mitte: false});
+      else if (k === 'x') return abbrechen();
+      else if (k === 'ok'){
+        const st = kachelStil(s), ziele = q('alle').checked ? geschwister() : [t];
+        vorherAlle.forEach((v, el) => setze(el, v));          // Ausgangszustand, damit Rückgängig ihn kennt
+        zu();
+        ziele.forEach(el => {
+          if ((el.getAttribute('style') || '') === st) return;
+          const i = blockInfo(el); if (i) doOp(i, {type: 'stil', path: i.path, style: st});
+        });
+        return;
+      }
+      zeigen();
+    });
+    zeigen();
+    // unter der Kachel anzeigen (oder darüber, wenn unten kein Platz ist)
+    const r = t.getBoundingClientRect();
+    const oben = r.bottom + p.offsetHeight + 12 > innerHeight && r.top > p.offsetHeight + 12;
+    p.style.top = (scrollY + (oben ? r.top - p.offsetHeight - 8 : r.bottom + 8)) + 'px';
+    p.style.left = Math.max(8, Math.min(r.left + scrollX, scrollX + innerWidth - p.offsetWidth - 8)) + 'px';
+    kachelOffen = true; hideBlockBar();
+  }
 
   /* ---------------- Bilder in Artikeln: ziehen, einrasten, Größe per Ecke ----------------
      Ein Bild am Griff „✥ verschieben“ anfassen und an eine andere Stelle im Text ziehen.

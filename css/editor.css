@@ -115,3 +115,20 @@
 .lsv-geist img{display:block;width:100%;height:auto}
 .lsv-wird-gezogen{opacity:.35}
 .lsv-blockbar .lsv-alignbtns button{padding:0 9px;white-space:nowrap}
+/* Kachel gestalten (Startseite) */
+.lsv-kachel{position:absolute;z-index:9004;width:290px;display:grid;gap:8px;padding:12px 14px;border-radius:14px;background:#fff;color:#0a2350;
+  font:500 14px system-ui,sans-serif;box-shadow:0 16px 40px -12px rgba(0,0,0,.55);text-shadow:none;text-align:left}
+.lsv-kachel h4{margin:0 0 2px;font:700 15px system-ui,sans-serif}
+.lsv-kachel label{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.lsv-kachel label > span{display:flex;align-items:center;gap:6px}
+.lsv-kachel input[type=color]{width:38px;height:28px;padding:2px;border:1px solid #c9d4e2;border-radius:7px;background:#fff;cursor:pointer}
+.lsv-kachel input[type=range]{width:110px}
+.lsv-kachel output{min-width:42px;text-align:right;font-variant-numeric:tabular-nums}
+.lsv-kachel select{font:inherit;padding:4px 6px;border:1px solid #c9d4e2;border-radius:7px;color:#0a2350;background:#fff}
+.lsv-kachel .lsv-kachel-check{justify-content:flex-start;cursor:pointer}
+.lsv-kachel .lsv-kachel-check input{width:17px;height:17px;margin:0;accent-color:#0a2350}
+.lsv-kachel button{font:600 13px system-ui,sans-serif;height:28px;padding:0 10px;border:1px solid #c9d4e2;border-radius:7px;background:#f3f6fa;color:#0a2350;cursor:pointer}
+.lsv-kachel button:hover{background:#ffd34d}
+.lsv-kachel-btns{display:flex;gap:6px;justify-content:flex-end;margin-top:4px;padding-top:10px;border-top:1px solid #e3e9f1}
+.lsv-kachel-btns .lsv-ok{background:#0a2350;border-color:#0a2350;color:#fff}
+.lsv-blockbar [data-a="kachel"]{padding:0 9px;white-space:nowrap}
