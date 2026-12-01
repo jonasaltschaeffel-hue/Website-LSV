@@ -1,4 +1,10 @@
 /* Gemeinsames Stylesheet aller Seiten – LSV Regensburg */
+/* Carlito: freie, gleich breite Ersatzschrift für Calibri (SIL Open Font License, fonts/LIZENZ.txt).
+   Geräte mit installiertem Calibri (Windows/Office) nutzen Calibri, alle anderen Carlito. */
+@font-face{font-family:Carlito;font-style:normal;font-weight:400;font-display:swap;src:url(../fonts/carlito-400-normal.woff2) format("woff2")}
+@font-face{font-family:Carlito;font-style:italic;font-weight:400;font-display:swap;src:url(../fonts/carlito-400-italic.woff2) format("woff2")}
+@font-face{font-family:Carlito;font-style:normal;font-weight:700;font-display:swap;src:url(../fonts/carlito-700-normal.woff2) format("woff2")}
+@font-face{font-family:Carlito;font-style:italic;font-weight:700;font-display:swap;src:url(../fonts/carlito-700-italic.woff2) format("woff2")}
 :root{
   --navy:#0f2c4c;
   --navy-soft:#3a5674;
@@ -14,13 +20,13 @@
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;scroll-padding-top:var(--header-h)}
 body{
-  font-family:Calibri,Arial,system-ui,sans-serif;
+  font-family:Calibri,Carlito,Arial,system-ui,sans-serif;
   color:var(--navy);
   background:#4f9ae0;
   line-height:1.55;
   overflow-x:hidden;
 }
-h1,h2,h3{font-family:Calibri,Arial,sans-serif;line-height:1.05;letter-spacing:.01em}
+h1,h2,h3{font-family:Calibri,Carlito,Arial,sans-serif;line-height:1.05;letter-spacing:.01em}
 a{color:inherit}
 [hidden]{display:none !important}
 
@@ -41,12 +47,12 @@ a{color:inherit}
 }
 .brand{display:flex;align-items:center;gap:12px;text-decoration:none;flex:none}
 .brand img,.brand .shield{height:52px;width:auto;display:block}
-.brand .name{font-family:Calibri,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1}
+.brand .name{font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1}
 .brand .name small{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-soft);margin-top:3px}
 #tabs{display:flex;gap:4px;list-style:none;margin-left:auto}
 #tabs a{
   display:block;padding:9px 16px;border-radius:999px;text-decoration:none;
-  font-family:Calibri,Arial,sans-serif;font-weight:600;font-size:17px;letter-spacing:.05em;text-transform:uppercase;
+  font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;font-size:17px;letter-spacing:.05em;text-transform:uppercase;
   transition:background .2s,color .2s;
 }
 #tabs a:hover{background:rgba(15,44,76,.08)}
@@ -61,7 +67,7 @@ a{color:inherit}
 }
 #timeline svg{width:100%;height:100%;overflow:visible}
 .tl-label{
-  font-family:Calibri,Arial,sans-serif;font-weight:600;font-size:15px;
+  font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;font-size:15px;
   fill:#fff;cursor:pointer;letter-spacing:.04em;text-transform:uppercase;
   paint-order:stroke;stroke:rgba(12,40,75,.55);stroke-width:3px;stroke-linejoin:round;
   transition:font-size .25s, fill .25s;
@@ -90,7 +96,7 @@ main{
   text-shadow:0 0 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.85),0 0 20px rgba(255,255,255,.55);
 }
 .eyebrow{
-  font-family:Calibri,Arial,sans-serif;font-weight:700;font-size:15px;
+  font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:15px;
   letter-spacing:.18em;text-transform:uppercase;color:#ffc27f;margin-bottom:10px;
 }
 h2{font-size:clamp(36px,4.8vw,58px);margin-bottom:14px}
@@ -100,7 +106,7 @@ h2{font-size:clamp(36px,4.8vw,58px);margin-bottom:14px}
 .tile h3{font-size:25px;margin-bottom:6px}
 .tile p{font-size:16px;font-weight:500}
 .tile .meta{font-size:13px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#ffc27f;margin-bottom:6px}
-.stat{font-family:Calibri,Arial,sans-serif;font-weight:700;font-size:50px;line-height:1}
+.stat{font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:50px;line-height:1}
 .stat small{font-size:20px;font-weight:600}
 .btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:8px}
 .btn{
@@ -132,7 +138,7 @@ h2{font-size:clamp(36px,4.8vw,58px);margin-bottom:14px}
 .news-card .more{margin-top:auto;padding-top:8px;font-weight:600;font-size:15px}
 /* Bild-Platzhalter, solange noch kein Foto hinterlegt ist */
 .pic.placeholder{background:linear-gradient(160deg,#2f6fc0 0%,#6aa5e3 55%,#cfe3f5 100%);display:grid;place-items:center}
-.pic.placeholder::after{content:"Bild folgt";font-family:Calibri,Arial,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.9)}
+.pic.placeholder::after{content:"Bild folgt";font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;letter-spacing:.14em;text-transform:uppercase;font-size:14px;color:rgba(255,255,255,.9)}
 .btn.ghost{background:rgba(6,28,58,.18)}
 .btn.ghost:hover{background:#fff;color:var(--navy)}
 .note{font-size:13px;margin-top:16px;opacity:.85}
@@ -141,7 +147,7 @@ h2{font-size:clamp(36px,4.8vw,58px);margin-bottom:14px}
 #start{min-height:calc(78vh - var(--header-h))}
 #start h1{font-size:clamp(52px,8.4vw,108px);margin-bottom:18px}
 #start h1 span{color:var(--accent)}
-.scroll-hint{margin-top:30px;font-family:Calibri,Arial,sans-serif;font-weight:600;letter-spacing:.15em;text-transform:uppercase;font-size:14px;display:flex;align-items:center;gap:10px}
+.scroll-hint{margin-top:30px;font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;letter-spacing:.15em;text-transform:uppercase;font-size:14px;display:flex;align-items:center;gap:10px}
 .scroll-hint i{display:inline-block;width:2px;height:28px;background:#fff;box-shadow:var(--shadow);animation:hint 1.8s ease-in-out infinite;transform-origin:top}
 @keyframes hint{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(0);transform-origin:bottom}}
 
@@ -185,7 +191,7 @@ body.artikel main{padding-left:0}
 .article{max-width:820px;margin:0 auto;padding:36px 20px 80px}
 .article .back{display:inline-block;margin-bottom:22px;font-weight:600;text-decoration:none;opacity:.95}
 .article .back:hover{text-decoration:underline}
-.article .date{font-family:Calibri,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-text);
+.article .date{font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:15px;letter-spacing:.14em;text-transform:uppercase;color:var(--blue-text);
   text-shadow:0 0 2px rgba(255,255,255,.95),0 0 8px rgba(255,255,255,.85),0 0 20px rgba(255,255,255,.55)}
 .article h1{font-size:clamp(40px,6vw,68px);margin:8px 0 24px}
 .article .pic{aspect-ratio:16/9;border-radius:18px;overflow:hidden;border:2px solid rgba(255,255,255,.75);margin-bottom:28px;box-shadow:0 14px 34px -18px rgba(6,28,58,.7)}
@@ -200,7 +206,7 @@ body.artikel main{padding-left:0}
   backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);
 }
 .filter button{
-  font:600 16px Calibri,Arial,system-ui,sans-serif;color:#fff;text-shadow:inherit;
+  font:600 16px Calibri,Carlito,Arial,system-ui,sans-serif;color:#fff;text-shadow:inherit;
   background:none;border:0;padding:10px 22px;border-radius:999px;cursor:pointer;transition:background .2s,color .2s;
 }
 .filter button:hover{background:rgba(255,255,255,.15)}

@@ -17,7 +17,7 @@
 .bs-leiste{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .bs-knoepfe{display:flex;flex-wrap:wrap;gap:10px}
 .bs-knoepfe .btn{cursor:pointer;margin:0}
-.bs-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:700 18px Calibri,Arial,sans-serif}
+.bs-pfad{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font:700 18px Calibri,Carlito,Arial,sans-serif}
 .bs-pfad button{font:inherit;border:0;background:none;color:var(--blue-text,#0a2350);padding:4px 6px;border-radius:8px;cursor:pointer}
 .bs-pfad button:hover{background:rgba(10,35,80,.08)}
 .bs-pfad button:last-child{text-decoration:underline;text-underline-offset:4px}
@@ -28,14 +28,14 @@
 /* Raster */
 .bs-zone{position:relative;min-height:220px;border-radius:18px}
 .bs-drop{position:absolute;inset:0;display:none;place-items:center;border:3px dashed var(--blue-text,#0a2350);border-radius:18px;
-  background:rgba(255,255,255,.85);font:700 24px Calibri,Arial,sans-serif;color:var(--blue-text,#0a2350);pointer-events:none}
+  background:rgba(255,255,255,.85);font:700 24px Calibri,Carlito,Arial,sans-serif;color:var(--blue-text,#0a2350);pointer-events:none}
 .bs-zone.bs-ueber .bs-drop{display:grid}
 .bs-raster{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .bs-kachel{position:relative;border-radius:14px;overflow:hidden;background:#fff;box-shadow:0 10px 24px -16px rgba(6,28,58,.55);transition:transform .2s}
 .bs-kachel:hover{transform:translateY(-3px)}
 .bs-bild,.bs-ordner{display:flex;flex-direction:column;width:100%;border:0;padding:0;background:none;color:inherit;text-decoration:none;cursor:pointer;font:inherit;text-align:left}
 .bs-bild img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;background:#e8eef6}
-.bs-bild span,.bs-ordner span:not(.bs-ico){padding:7px 10px 2px;font:600 13px/1.3 Calibri,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bs-bild span,.bs-ordner span:not(.bs-ico){padding:7px 10px 2px;font:600 13px/1.3 Calibri,Carlito,Arial,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .bs-bild span{padding-bottom:9px}
 .bs-ordner{align-items:flex-start;aspect-ratio:auto;padding:18px 0 10px;background:linear-gradient(160deg,#eef4fb,#dce7f4)}
 .bs-ordner .bs-ico{font-size:46px;line-height:1;padding:0 12px}
@@ -52,16 +52,16 @@
 .bs-leer-gross span{font-size:46px}
 .bs-leer-gross p{margin:6px 0}
 .bs-unten{display:flex;justify-content:flex-end;gap:18px;margin-top:22px}
-.bs-link{border:0;background:none;color:var(--blue-text,#0a2350);font:600 14px Calibri,Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.bs-link{border:0;background:none;color:var(--blue-text,#0a2350);font:600 14px Calibri,Carlito,Arial,sans-serif;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 
 /* Sortierung */
-.bs-sortierung{display:flex;align-items:center;gap:8px;font:600 14px Calibri,Arial,sans-serif}
+.bs-sortierung{display:flex;align-items:center;gap:8px;font:600 14px Calibri,Carlito,Arial,sans-serif}
 .bs-sortierung select{font:inherit;padding:8px 10px;border-radius:999px;border:1.5px solid rgba(10,35,80,.25);background:#fff;color:#0a2350}
 .bs-tipp{margin:0 0 10px;font-size:13px;color:#3a5674;opacity:.85}
 @media (hover:none){.bs-tipp{display:none}}
 
 /* Datum unter dem Namen */
-.bs-bild small{padding:0 10px 9px;font:500 12px Calibri,Arial,sans-serif;opacity:.7}
+.bs-bild small{padding:0 10px 9px;font:500 12px Calibri,Carlito,Arial,sans-serif;opacity:.7}
 .bs-bild span{padding-bottom:2px}
 
 /* Auswahl */
@@ -75,8 +75,8 @@
 .bs-auswahl{position:sticky;top:76px;z-index:20;display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:6px 0 4px;padding:10px 12px;
   border-radius:16px;background:#0a2350;color:#fff;box-shadow:0 14px 30px -16px rgba(6,28,58,.8)}
 .bs-auswahl[hidden]{display:none}
-.bs-auswahl b{font:700 16px Calibri,Arial,sans-serif;letter-spacing:.02em;margin-right:6px}
-.bs-auswahl button{font:600 14px Calibri,Arial,sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
+.bs-auswahl b{font:700 16px Calibri,Carlito,Arial,sans-serif;letter-spacing:.02em;margin-right:6px}
+.bs-auswahl button{font:600 14px Calibri,Carlito,Arial,sans-serif;padding:7px 13px;border-radius:999px;border:1.5px solid rgba(255,255,255,.35);background:transparent;color:#fff;cursor:pointer}
 .bs-auswahl button:hover{background:rgba(255,255,255,.14)}
 .bs-auswahl button.bs-rot{border-color:#ff8a8a;color:#ffd0d0}
 .bs-auswahl .bs-x-klein{margin-left:auto;width:32px;height:32px;padding:0}
@@ -97,11 +97,11 @@
 html.bs-gross-offen{overflow:hidden}
 .bs-gross figure{margin:0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:100%;max-height:100%}
 .bs-gross img{display:block;max-width:100%;max-height:calc(100vh - 150px);object-fit:contain;border-radius:10px;box-shadow:0 30px 70px -20px rgba(0,0,0,.8);background:#1b2b44}
-.bs-gross figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;color:#fff;font:500 14px Calibri,Arial,sans-serif;text-align:center}
-.bs-gross figcaption b{font:700 17px Calibri,Arial,sans-serif;letter-spacing:.02em}
+.bs-gross figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 14px;color:#fff;font:500 14px Calibri,Carlito,Arial,sans-serif;text-align:center}
+.bs-gross figcaption b{font:700 17px Calibri,Carlito,Arial,sans-serif;letter-spacing:.02em}
 .bs-gross-info{opacity:.75}
 .bs-gross-knoepfe{display:flex;gap:8px}
-.bs-gross-knoepfe button{font:600 13px Calibri,Arial,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
+.bs-gross-knoepfe button{font:600 13px Calibri,Carlito,Arial,sans-serif;padding:6px 12px;border-radius:999px;border:1.5px solid rgba(255,255,255,.4);background:transparent;color:#fff;cursor:pointer}
 .bs-gross-knoepfe button:hover{background:rgba(255,255,255,.15)}
 .bs-gross-x{position:absolute;top:14px;right:16px;width:42px;height:42px;border-radius:50%;border:0;background:rgba(255,255,255,.15);color:#fff;font-size:18px;cursor:pointer}
 .bs-gross-pfeil{position:absolute;top:50%;transform:translateY(-50%);width:48px;height:64px;border:0;border-radius:14px;background:rgba(255,255,255,.12);color:#fff;font-size:40px;line-height:1;cursor:pointer}

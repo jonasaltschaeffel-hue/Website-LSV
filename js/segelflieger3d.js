@@ -26,6 +26,7 @@
   // Das große ASK-21-Modell gleich parallel mitladen, damit es schneller bereit ist
   const modelReady = loadScript('js/ask21-modell.js').catch(() => {});
   loadScript(CDN + 'build/three.min.js')
+    .then(() => document.fonts ? document.fonts.load('bold 40px Carlito').catch(() => {}) : 0)
     .then(() => { try { init(); } catch (e) { console.warn('3D-Segelflugzeug nicht verfügbar:', e); showPhoto(); } })
     .catch(showPhoto);
 
@@ -195,7 +196,7 @@
         if (side < 0) g.scale(-1, -1);                 // linke Seite: gedreht, damit es lesbar ist
         g.scale(1, pxPerMAround / pxPerMAlong);
         g.fillStyle = BLUE; g.textAlign = 'center'; g.textBaseline = 'middle';
-        g.font = `bold ${Math.round(hText * pxPerMAlong)}px Arial, Helvetica, sans-serif`;
+        g.font = `bold ${Math.round(hText * pxPerMAlong)}px Calibri, Carlito, Arial, sans-serif`;
         g.fillText('D-4961', 0, 0);
         g.restore();
       });
@@ -272,7 +273,7 @@
     });
     // „LT“ unter dem rechten Flügel (von unten lesbar)
     const ltTex = canvasTex(512, 256, (g, w, h) => {
-      g.fillStyle = BLUE; g.font = 'bold 230px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = BLUE; g.font = 'bold 230px Calibri, Carlito, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('LT', w / 2, h / 2 + 10);
     });
     const ltWing = new T.Mesh(new T.PlaneGeometry(1.3, 0.62),new T.MeshStandardMaterial({map: ltTex, transparent: true, roughness: 0.35, polygonOffset: true, polygonOffsetFactor: -2}));
@@ -307,7 +308,7 @@
       glider.add(m);
     });
     finDecal(canvasTex(512, 320, (g, w, h) => {
-      g.fillStyle = BLUE; g.font = 'bold 290px Arial, Helvetica, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
+      g.fillStyle = BLUE; g.font = 'bold 290px Calibri, Carlito, Arial, sans-serif'; g.textAlign = 'center'; g.textBaseline = 'middle';
       g.fillText('LT', w / 2, h / 2 + 14);
     }), 0.66, 0.41, X(7.78), finBaseY + 0.38);
     finDecal(canvasTex(96, 60, (g, w, h) => {
@@ -453,8 +454,8 @@
       const text = (str, x, y, w, rot = 0, flipX = false, flipY = false) => {
         g.save(); g.translate(x * sc, y * sc); g.rotate(rot); g.scale(flipX ? -1 : 1, flipY ? -1 : 1);
         g.fillStyle = navy; g.textAlign = 'center'; g.textBaseline = 'middle';
-        let size = 40 * sc; g.font = `bold ${size}px Arial, Helvetica, sans-serif`;
-        size *= (w * sc) / g.measureText(str).width; g.font = `bold ${size}px Arial, Helvetica, sans-serif`;
+        let size = 40 * sc; g.font = `bold ${size}px Calibri, Carlito, Arial, sans-serif`;
+        size *= (w * sc) / g.measureText(str).width; g.font = `bold ${size}px Calibri, Carlito, Arial, sans-serif`;
         g.fillText(str, 0, 0); g.restore();
       };
       LIVERY.regFus.forEach(p => text(LIVERY.reg, p.x, p.y, p.w, 0, p.flipX, p.flipY));

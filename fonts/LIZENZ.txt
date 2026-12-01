@@ -1,0 +1,4 @@
+Carlito (Schriftdateien carlito-*.woff2)
+Copyright (c) 2010-2013 by tyPoland Lukasz Dziedzic with Reserved Font Name "Carlito".
+Lizenz: SIL Open Font License, Version 1.1 - https://openfontlicense.org/open-font-license-official-text/
+Quelle: npm-Paket @fontsource/carlito (https://fontsource.org/fonts/carlito)

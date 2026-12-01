@@ -85,7 +85,7 @@
     }
 
     // Orte zur Orientierung
-    ctx.font = '500 11px Calibri,Arial, sans-serif'; ctx.textBaseline = 'middle';
+    ctx.font = '500 11px Calibri,Carlito,Arial, sans-serif'; ctx.textBaseline = 'middle';
     ORTE.forEach(([name, lat, lng]) => {
       const [x, y] = P([lng, lat]);
       if (x < 30 || y < 14 || x > W - 30 || y > H - 14) return;
@@ -115,7 +115,7 @@
     const [hx, hy] = P([HEIM.lng, HEIM.lat]);
     ctx.fillStyle = 'rgba(200,16,46,.25)'; ctx.beginPath(); ctx.arc(hx, hy, 9, 0, 7); ctx.fill();
     ctx.fillStyle = '#e8304f'; ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(hx, hy, 4.5, 0, 7); ctx.fill(); ctx.stroke();
-    ctx.font = '700 13px Calibri,Arial, sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(HEIM.name.toUpperCase(), hx + 11, hy + 1);
+    ctx.font = '700 13px Calibri,Carlito,Arial, sans-serif'; ctx.fillStyle = '#fff'; ctx.fillText(HEIM.name.toUpperCase(), hx + 11, hy + 1);
 
     // Maßstab
     const km100 = P([HEIM.lng + 100 / (111.32 * Math.cos(HEIM.lat * Math.PI / 180)), HEIM.lat])[0] - hx;
@@ -124,7 +124,7 @@
     ctx.strokeStyle = 'rgba(232,241,251,.7)'; ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(W - 16 - len, H - 18); ctx.lineTo(W - 16, H - 18); ctx.stroke();
     ctx.beginPath(); ctx.moveTo(W - 16 - len, H - 23); ctx.lineTo(W - 16 - len, H - 13); ctx.moveTo(W - 16, H - 23); ctx.lineTo(W - 16, H - 13); ctx.stroke();
-    ctx.font = '600 11px Calibri,Arial, sans-serif'; ctx.fillStyle = 'rgba(232,241,251,.8)'; ctx.textAlign = 'right';
+    ctx.font = '600 11px Calibri,Carlito,Arial, sans-serif'; ctx.fillStyle = 'rgba(232,241,251,.8)'; ctx.textAlign = 'right';
     ctx.fillText(km + ' km', W - 16, H - 31); ctx.textAlign = 'left';
   }
 
@@ -208,7 +208,7 @@
     .sf-admin{margin:-14px 0 30px;padding:16px 18px;border:2px dashed #f08a24;border-radius:14px;background:rgba(255,255,255,.75);font-size:15px;line-height:1.45}
     .sf-admin-kopf{color:#b25d0b}
     .sf-admin-knoepfe{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 8px}
-    .sf-admin .sf-akt,.sf-admin .sf-datei{font:600 15px/1 Calibri,Arial,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;border:1.5px solid #0d2440}
+    .sf-admin .sf-akt,.sf-admin .sf-datei{font:600 15px/1 Calibri,Carlito,Arial,sans-serif;padding:10px 16px;border-radius:999px;cursor:pointer;border:1.5px solid #0d2440}
     .sf-admin .sf-akt{background:#0d2440;color:#fff}
     .sf-admin .sf-datei{background:#fff;color:#0d2440}
     .sf-admin .sf-schritte{margin:4px 0 8px 22px}
@@ -216,7 +216,7 @@
     .sf-admin summary{cursor:pointer;font-weight:600}
     .sf-admin details p{margin:8px 0;font-size:15px;line-height:1.5}
     .sf-admin .sf-anleitung{margin-top:10px;padding-top:8px;border-top:1px solid rgba(15,44,76,.15)}
-    .sf-admin .sf-anleitung h4{font:700 16px/1.2 Calibri,Arial,sans-serif;letter-spacing:.02em;margin:16px 0 4px;color:#0d2440}
+    .sf-admin .sf-anleitung h4{font:700 16px/1.2 Calibri,Carlito,Arial,sans-serif;letter-spacing:.02em;margin:16px 0 4px;color:#0d2440}
     .sf-admin .sf-anleitung ul,.sf-admin .sf-anleitung ol{margin:4px 0 8px 22px}
     .sf-admin .sf-anleitung li{margin:3px 0}
     #sf-box ~ .sf-admin a.sf-lesezeichen{display:inline-block;padding:9px 16px;border-radius:999px;background:#ffc72c;color:#0d2440;font-weight:700;text-decoration:none;cursor:grab;box-shadow:0 4px 12px rgba(0,0,0,.15)}
