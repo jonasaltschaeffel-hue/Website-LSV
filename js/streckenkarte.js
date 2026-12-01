@@ -231,7 +231,7 @@
   admin.innerHTML = `
     <div class="sf-admin-kopf"><b>Bearbeitungsmodus</b> · Strecken von WeGlide aktualisieren</div>
     <div class="sf-admin-knoepfe">
-      <button type="button" class="sf-akt">✈️ Strecken aktualisieren</button>
+      <button type="button" class="sf-akt">Strecken aktualisieren</button>
       <label class="sf-datei">Datei hochladen<input type="file" accept=".json,application/json" hidden></label>
     </div>
     <ol class="sf-schritte">
@@ -241,10 +241,10 @@
     </ol>
     <details class="sf-einrichten"><summary>Einmalig einrichten: Lesezeichen anlegen</summary>
       <p>Zieh diesen Knopf mit der Maus in deine Lesezeichenleiste (Chrome/Edge: Lesezeichenleiste mit Strg+Umschalt+B einblenden):</p>
-      <p><a class="sf-lesezeichen" title="In die Lesezeichenleiste ziehen">⭐ LSV-Strecken holen</a></p>
+      <p><a class="sf-lesezeichen" title="In die Lesezeichenleiste ziehen">LSV-Strecken holen</a></p>
       <p class="sf-hinweis">Das Lesezeichen funktioniert nur auf www.weglide.org. Es liest die öffentlichen Flugdaten des Vereins und übergibt sie an diese Seite.</p>
     </details>
-    <details class="sf-anleitung"><summary>📖 Ausführliche Anleitung</summary>
+    <details class="sf-anleitung"><summary>Ausführliche Anleitung</summary>
       <h4>Warum ein Lesezeichen?</h4>
       <p>Die Strecken kommen von WeGlide. WeGlide erlaubt das Auslesen der Flugdaten nur von der eigenen Seite www.weglide.org aus – nicht von unserer Website und nicht von Servern. Deshalb holt ein Lesezeichen die Daten direkt auf WeGlide ab und gibt sie an diese Seite weiter, die sie dann wie jede andere Änderung speichert.</p>
 
@@ -257,13 +257,13 @@
       <h4>1. Einmalig: Lesezeichen anlegen</h4>
       <ol>
         <li>Lesezeichenleiste einblenden: <b>Strg+Umschalt+B</b> (Mac: Cmd+Umschalt+B).</li>
-        <li>Oben unter „Einmalig einrichten“ den gelben Knopf <b>„⭐ LSV-Strecken holen“</b> mit gedrückter Maustaste in die Lesezeichenleiste <b>ziehen</b> und dort loslassen. Nicht anklicken – ein Klick hier bewirkt nichts.</li>
+        <li>Oben unter „Einmalig einrichten“ den gelben Knopf <b>„LSV-Strecken holen“</b> mit gedrückter Maustaste in die Lesezeichenleiste <b>ziehen</b> und dort loslassen. Nicht anklicken – ein Klick hier bewirkt nichts.</li>
         <li>Das Lesezeichen bleibt dauerhaft in diesem Browser. Auf einem anderen Computer oder Browser legst du es dort einmal neu an. Mit eingeschalteter Browser-Synchronisierung erscheint es auch auf deinen anderen Geräten.</li>
       </ol>
 
       <h4>2. Strecken aktualisieren (z. B. nach einem Flugwochenende)</h4>
       <ol>
-        <li>Hier auf <b>„✈️ Strecken aktualisieren“</b> klicken. WeGlide öffnet sich in einem neuen Tab.</li>
+        <li>Hier auf <b>„Strecken aktualisieren“</b> klicken. WeGlide öffnet sich in einem neuen Tab.</li>
         <li>Im WeGlide-Tab in der Lesezeichenleiste auf <b>„LSV-Strecken holen“</b> klicken.</li>
         <li>Unten rechts erscheint ein Fenster mit Fortschrittsbalken. Den Tab dabei offen und im Vordergrund lassen.</li>
         <li>Wenn <b>„Fertig!“</b> erscheint, den WeGlide-Tab schließen und hierher zurückkehren. Hier steht dann „Gespeichert“ und die Karte zeigt sofort den neuen Stand.</li>

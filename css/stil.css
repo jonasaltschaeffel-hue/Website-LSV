@@ -308,11 +308,13 @@ main .card,main .article{animation:lsv-rise-in .9s cubic-bezier(.2,.7,.2,1) both
 .karte img{display:block;width:100%;height:auto}
 
 /* ---------- Info-Unterseiten: ruhiger hellblauer Hintergrund statt Wolken ---------- */
-body.artikel::before{background:linear-gradient(180deg,#7fbaec 0%,#a9d1f3 30%,#d4e9f9 62%,#eef6fd 85%,#f8fbfe 100%)}
+body.artikel::before{background:linear-gradient(180deg,#5aa3e4 0%,#86bdee 32%,#acd2f3 65%,#c6e0f6 100%)}
 /* Domlandschaft aus dem Wappen (ohne Flieger) dezent unten rechts im Hintergrund */
 body.artikel::after{content:"";position:fixed;right:0;bottom:0;width:min(80vw,860px);aspect-ratio:951/789;z-index:-1;pointer-events:none;
   background:url(../img/domlandschaft.png) right bottom/contain no-repeat;opacity:.16}
-html:has(body.artikel){background:#f8fbfe}
+/* Desktop: Domlandschaft über die ganze Fläche, Turmspitzen bleiben sichtbar */
+@media (min-width:900px){body.artikel::after{left:0;top:0;width:auto;height:100vh;height:100lvh;aspect-ratio:auto;background-size:cover;background-position:center 30%;opacity:.14}}
+html:has(body.artikel){background:#c6e0f6}
 body.artikel #sky{display:none}
 body.artikel main{color:var(--navy);text-shadow:none;--shadow:none}
 body.artikel .note,
@@ -339,3 +341,8 @@ body.artikel .soon{background:rgba(10,35,80,.08);border-color:rgba(10,35,80,.25)
   .article .bild-links,.article .bild-rechts{float:none;margin:18px 0}
   .article .pic[style*="width"],.article .bild-block[style*="width"]{width:100%!important}
 }
+
+/* ---------- Piktogramme (Fluent UI System Icons, img/icons.svg) ---------- */
+.ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;fill:currentColor;flex:none}
+.w-ico{color:var(--w-akzent,#0f2c4c);line-height:1}
+.w-ico .ic{vertical-align:top}

@@ -20,7 +20,7 @@
   const box = document.createElement('div');
   box.style.cssText = 'position:fixed;z-index:2147483647;right:20px;bottom:20px;width:min(360px,calc(100vw - 40px));padding:18px 20px;border-radius:14px;' +
     'background:#0d2440;color:#e8f1fb;font:15px/1.45 system-ui,sans-serif;box-shadow:0 18px 50px rgba(0,0,0,.45)';
-  box.innerHTML = '<div style="font-weight:700;font-size:17px;margin-bottom:6px">✈️ LSV-Strecken holen</div><div class="t">Starte …</div>' +
+  box.innerHTML = '<div style="font-weight:700;font-size:17px;margin-bottom:6px">LSV-Strecken holen</div><div class="t">Starte …</div>' +
     '<div style="height:6px;border-radius:3px;background:rgba(255,255,255,.15);margin-top:10px;overflow:hidden"><div class="b" style="height:100%;width:0;background:#ffc72c;transition:width .2s"></div></div>';
   document.body.appendChild(box);
   const text = t => { box.querySelector('.t').innerHTML = t; };
