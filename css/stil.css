@@ -282,6 +282,8 @@ html{background:#b9cde3}
 body{background:none}
 body::before{content:"";position:fixed;left:0;right:0;top:0;height:100vh;height:100lvh;z-index:-1;pointer-events:none;
   background:linear-gradient(180deg,#2a55a8 0%,#4378c8 40%,#8fb0d8 78%,#b9cde3 100%)}
+/* Startseite: Wolkenhimmel als fertig gerendertes Bild (img/himmel.jpg, aus dem früheren WebGL-Himmel) – kein Rechenaufwand im Browser */
+body:not(.artikel)::before{background:#4378c8 url(../img/himmel.jpg?v=1) center bottom/cover no-repeat}
 #sky{opacity:0;transition:opacity 1.4s ease}
 #sky.ready{opacity:1}
 /* Flugzeug: erst einblenden, wenn das richtige Modell geladen ist */
