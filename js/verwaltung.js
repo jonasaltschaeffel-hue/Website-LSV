@@ -147,10 +147,10 @@
   /* ---------------- Seiten & Reiter ---------------- */
   async function renderSite(panel){
     const st = await LSVCms.site.load(gh);
-    const pageOpts = sel => [`<option value="">– Seite wählen –</option>`]
+    const pageOpts = (sel, head) => [`<option value="">– Seite wählen –</option>`, `<option value="__head"${head ? ' selected' : ''}>Nur Überschrift (ohne Seite)</option>`]
       .concat(st.pages.map(p => `<option value="${p.path}"${p.path === sel ? ' selected' : ''}>${esc(p.titel)}</option>`))
       .concat([`<option value="__url"${sel && !st.pages.some(p => p.path === sel) ? ' selected' : ''}>Andere Adresse …</option>`]).join('');
-    panel.innerHTML = `<h2>Reiter in der Kopfleiste</h2><p class="hint">Gilt für alle Seiten gleichzeitig.</p>
+    panel.innerHTML = `<h2>Reiter in der Kopfleiste</h2><p class="hint">Gilt für alle Seiten gleichzeitig. „Unterpunkt“ rückt den Eintrag unter den Oberbegriff darüber ein.</p>
       <div id="tabs"></div>
       <p class="btns" style="margin-top:12px"><button class="b" id="addtab">+ Reiter</button><button class="b main" id="savetabs">Reiter speichern</button></p>
       <div class="section"><h2>Unterseiten</h2><p class="hint">Seiten im Ordner „seiten“.</p>
@@ -161,13 +161,15 @@
       tabsEl.innerHTML = '';
       tabs.forEach((t, i) => {
         const r = document.createElement('div'); r.className = 'tabrow';
-        const known = st.pages.some(p => p.path === t.href);
-        r.innerHTML = `<input value="${esc(t.label)}" placeholder="Beschriftung"><select>${pageOpts(t.href)}</select>
+        const known = t.head || st.pages.some(p => p.path === t.href);
+        r.innerHTML = `<input value="${esc(t.label)}" placeholder="Beschriftung"><select>${pageOpts(t.href, t.head)}</select>
           <input class="url" value="${known ? '' : esc(t.href)}" placeholder="https://…" style="${known ? 'display:none' : ''}">
+          <label class="sub"><input type="checkbox"${t.sub ? ' checked' : ''}> Unterpunkt</label>
           <button class="b" data-a="up" ${i === 0 ? 'disabled' : ''}>↑</button><button class="b" data-a="down" ${i === tabs.length - 1 ? 'disabled' : ''}>↓</button><button class="b del" data-a="del">✕</button>`;
-        const [lab, url] = r.querySelectorAll('input'), sel = $('select', r);
+        const [lab, url, sub] = r.querySelectorAll('input'), sel = $('select', r);
         lab.oninput = () => t.label = lab.value;
-        sel.onchange = () => { if (sel.value === '__url'){ url.style.display = ''; t.href = url.value; } else { url.style.display = 'none'; t.href = sel.value; } };
+        sub.onchange = () => t.sub = sub.checked;
+        sel.onchange = () => { t.head = sel.value === '__head'; if (t.head){ url.style.display = 'none'; t.href = ''; } else if (sel.value === '__url'){ url.style.display = ''; t.href = url.value; } else { url.style.display = 'none'; t.href = sel.value; } };
         url.oninput = () => t.href = url.value.trim();
         r.onclick = ev => {
           const a = ev.target.closest('button') && ev.target.closest('button').dataset.a; if (!a) return;
@@ -182,9 +184,9 @@
     drawTabs();
     $('#addtab', panel).onclick = () => { tabs.push({label: 'Neuer Reiter', href: ''}); drawTabs(); };
     $('#savetabs', panel).onclick = () => {
-      const bad = tabs.find(t => !t.label.trim() || !t.href);
+      const bad = tabs.find(t => !t.label.trim() || (!t.href && !t.head));
       if (bad) return toast('Bitte bei jedem Reiter Beschriftung und Ziel angeben.', true);
-      run(() => LSVCms.site.saveTabs(gh, tabs.map(t => ({label: t.label.trim(), href: t.href}))), 'Reiter gespeichert');
+      run(() => LSVCms.site.saveTabs(gh, tabs.map(t => ({label: t.label.trim(), href: t.href, sub: t.sub, head: t.head}))), 'Reiter gespeichert');
     };
     const pagesEl = $('#pages', panel);
     st.pages.forEach(p => {

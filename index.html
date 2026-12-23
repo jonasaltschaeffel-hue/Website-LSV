@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LSV Regensburg – Segelflug</title>
-<link rel="stylesheet" href="css/stil.css?v=20261201d">
+<link rel="stylesheet" href="css/stil.css?v=20261223b">
 <style>
   /* Abflugtafel im Startbereich (Daten: Vereinsflieger-Anzeigetafel), rechts neben dem Text */
   @media (min-width:1101px){
@@ -81,15 +81,16 @@
 
   <!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->
   <ul id="tabs">
-    <li><a href="seiten/pilot-werden.html">Pilot werden</a></li>
     <li><a href="seiten/verein.html">Verein</a></li>
-    <li><a href="seiten/jugend.html">Jugend</a></li>
-    <li><a href="seiten/streckenflug.html">Streckenflug</a></li>
-    <li><a href="seiten/werkstatt.html">Werkstatt</a></li>
-    <li><a href="seiten/anflug.html">Anflug für Piloten</a></li>
-    <li><a href="seiten/webcams.html">Webcams</a></li>
+    <li class="unter"><a href="seiten/jugend.html">Jugend</a></li>
+    <li class="unter"><a href="seiten/streckenflug.html">Streckenflug</a></li>
+    <li class="unter"><a href="seiten/werkstatt.html">Werkstatt</a></li>
+    <li class="unter"><a href="seiten/webcams.html">Webcams</a></li>
+    <li><a href="seiten/pilot-werden.html">Pilot werden</a></li>
+    <li><span>Für Piloten</span></li>
+    <li class="unter"><a href="seiten/anflug.html">Anflug für Piloten</a></li>
+    <li class="unter"><a href="seiten/flugvorbereitung.html">Flugvorbereitung</a></li>
     <li><a href="seiten/mitfliegen.html">Mitfliegen</a></li>
-    <li><a href="seiten/flugvorbereitung.html">Flugvorbereitung</a></li>
   </ul>
 </header>
 
@@ -140,7 +141,7 @@
       <div data-e="e86" class="eyebrow">02 · Aktuelles</div>
       <h2 data-e="e6">Neues vom Flugplatz</h2>
       <!-- Die 3 neuesten Meldungen. Bilder unter img/aktuelles/ ablegen (Querformat, ca. 1200×750 px). -->
-      <div class="news" style="--k-bg: #4763b8; --k-text: #060a0f; --k-tshadow: none">
+      <div class="news" style="--k-bg: #4763b8; --k-text: #ffffff; --k-tshadow: none">
         <!-- NEWS:START -->
         <a class="news-card" href="aktuelles/ausserordentliche-mitgliderversammlung.html">
           <div class="pic placeholder"><img data-e="n3d95l9-img" src="img/aktuelles/ausserordentliche-mitgliderversammlung.jpg" alt="" onerror="this.hidden=true" onload="this.parentElement.classList.remove('placeholder')"></div>

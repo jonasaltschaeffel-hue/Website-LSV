@@ -49,17 +49,23 @@ a{color:inherit}
 .brand img,.brand .shield{height:52px;width:auto;display:block}
 .brand .name{font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1}
 .brand .name small{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-soft);margin-top:3px}
-#tabs{display:flex;gap:4px;list-style:none;margin-left:auto}
-#tabs a{
-  display:block;padding:9px 16px;border-radius:999px;text-decoration:none;
-  font-family:Calibri,Carlito,Arial,sans-serif;font-weight:600;font-size:17px;letter-spacing:.05em;text-transform:uppercase;
+/* Burger-Menü auf allen Bildschirmgrößen: Oberbegriffe, darunter eingerückt die Unterseiten (li.unter) */
+#tabs{display:none;list-style:none;position:absolute;top:var(--header-h);right:12px;flex-direction:column;background:#fff;border-radius:6px;padding:10px;
+  min-width:270px;max-height:calc(100vh - var(--header-h) - 12px);overflow-y:auto;box-shadow:0 18px 40px -12px rgba(10,40,80,.4)}
+#tabs.open{display:flex}
+#tabs a,#tabs span{
+  display:block;padding:9px 14px;border-radius:6px;text-decoration:none;
+  font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:.03em;
   transition:background .2s,color .2s;
 }
+#tabs li:not(.unter):not(:first-child){border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+#tabs .unter{margin-left:14px;border-left:2px solid rgba(15,44,76,.2);padding-left:6px}
+#tabs .unter a,#tabs .unter span{font-weight:500;font-size:17px;padding:7px 12px}
 #tabs a:hover{background:rgba(15,44,76,.08)}
 #tabs a.current{background:var(--navy);color:#fff}
 #tabs a.cta{background:var(--blue-text);color:#fff;margin-left:8px}
 #tabs a.cta:hover{background:#1a3f80}
-#menu-btn{display:none;margin-left:auto;background:none;border:0;cursor:pointer;padding:8px;color:var(--navy)}
+#menu-btn{margin-left:auto;background:none;border:0;cursor:pointer;padding:8px;color:var(--navy)}
 
 /* ---------- Timeline ---------- */
 #timeline{
@@ -170,16 +176,6 @@ textarea{min-height:120px;resize:vertical}
 footer{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.45);font-size:14px;display:flex;gap:18px;flex-wrap:wrap}
 
 /* Mobil */
-@media (max-width:980px){
-  #menu-btn{display:block}
-  #tabs{
-    display:none;position:absolute;top:var(--header-h);right:12px;flex-direction:column;
-    background:#fff;border-radius:16px;padding:8px;min-width:200px;
-    box-shadow:0 18px 40px -12px rgba(10,40,80,.4);
-  }
-  #tabs.open{display:flex}
-  #tabs a.cta{margin:6px 0 0}
-}
 @media (max-width:820px){
   :root{--tl-width:64px;--header-h:64px}
   .brand img,.brand .shield{height:44px}
@@ -240,13 +236,6 @@ footer .credit{flex-basis:100%;font-size:12px;opacity:.8}
 .more-btn{margin-top:24px}
 /* Übergangsseite */
 .soon{display:inline-block;margin:6px 0 22px;padding:8px 16px;border-radius:999px;border:2px solid rgba(255,255,255,.75);font-weight:600;text-shadow:none;background:rgba(10,35,80,.25)}
-/* 8 Reiter: früher aufs Menü umschalten */
-@media (max-width:1360px){
-  #menu-btn{display:block}
-  #tabs{display:none;position:absolute;top:var(--header-h);right:12px;flex-direction:column;background:#fff;border-radius:16px;padding:8px;min-width:230px;box-shadow:0 18px 40px -12px rgba(10,40,80,.4)}
-  #tabs.open{display:flex}
-  #tabs a.cta{margin:6px 0 0}
-}
 #tabs a{white-space:nowrap}
 
 /* ---------- Bausteine aus dem Bearbeitungsmodus ---------- */
@@ -343,3 +332,26 @@ body.artikel .soon{background:rgba(10,35,80,.08);border-color:rgba(10,35,80,.25)
 .ic{display:inline-block;width:1em;height:1em;vertical-align:-.14em;fill:currentColor;flex:none}
 .w-ico{color:var(--w-akzent,#0f2c4c);line-height:1}
 .w-ico .ic{vertical-align:top}
+
+/* ---------- Kontraste / Lesbarkeit (Ziel: WCAG AA, 4,5:1) ---------- */
+/* Startseite: dunkle Fläche hinter dem Text, damit weiße Schrift auch vor weißen Wolken lesbar bleibt */
+body:not(.artikel) main{--shadow:none}
+body:not(.artikel) main .card{background:rgba(10,35,80,.76);border-radius:6px;padding:clamp(18px,2.6vw,36px)}
+body:not(.artikel) .eyebrow,body:not(.artikel) .tile .meta,body:not(.artikel) table.ad th{color:#ffd9a8 !important;text-shadow:none}
+body:not(.artikel) #start h1 span{color:#ffd9a8 !important;text-shadow:none}
+body:not(.artikel) .note{opacity:1;text-shadow:none}
+body:not(.artikel) .btn.primary{border-color:#fff}
+.tl-label{stroke:#0c284b;stroke-width:4px}
+.tl-label.active{stroke:#0c284b}
+.pic.placeholder::after{color:var(--navy)}
+/* Unterseiten: kleine Texte auf dem blauen Verlauf in vollem Dunkelblau */
+body.artikel .note,body.artikel .fv-hinweis{color:var(--navy);opacity:1}
+footer .credit{opacity:1}
+/* Sichtbarer Tastatur-Fokus */
+a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #ffc72c;outline-offset:2px;box-shadow:0 0 0 2px #0a2350}
+body .sf-fuss,body .nk-fuss{color:#b9cde3}
+@media (max-width:520px){
+  body:not(.artikel) main .card{padding:16px 12px}
+  body:not(.artikel) .abflug-en{display:none}
+  .article h1{font-size:clamp(28px,9.2vw,44px)}
+}

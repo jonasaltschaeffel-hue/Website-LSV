@@ -30,7 +30,8 @@
   button.main{background:var(--navy);color:#fff;border-color:var(--navy);padding:9px 16px;font-size:14px}
   select,input,textarea{font:inherit;padding:8px 10px;border:1px solid #c9d4e2;border-radius:9px;color:var(--navy);background:#fff}
   .tabrow{display:flex;gap:8px;align-items:center;padding:8px 0;border-top:1px solid var(--line)}
-  .tabrow input{flex:1;min-width:120px} .tabrow select{flex:1.4;min-width:160px}
+  .tabrow{flex-wrap:wrap} .tabrow .sub{white-space:nowrap} .tabrow .sub input{flex:none;min-width:0;width:auto}
+  .tabrow input:not([type=checkbox]){flex:1;min-width:120px} .tabrow select{flex:1.4;min-width:160px}
   .section{margin-top:30px}
   .modal{position:fixed;inset:0;z-index:20;display:grid;place-items:center;background:rgba(6,20,45,.55);padding:16px}
   .dialog{width:min(600px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fff;border-radius:16px;padding:22px}
@@ -58,7 +59,7 @@
 <div id="toast"></div>
 
 <script src="../js/lsv-github.js?v=2"></script>
-<script src="../js/lsv-cms.js?v=4"></script>
-<script src="../js/verwaltung.js?v=3"></script>
+<script src="../js/lsv-cms.js?v=5"></script>
+<script src="../js/verwaltung.js?v=4"></script>
 </body>
 </html>

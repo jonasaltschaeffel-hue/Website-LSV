@@ -12,6 +12,13 @@
     el.onload = ok; el.onerror = fail;
     (css ? document.head : document.body).appendChild(el);
   });
+  // Menü schließen, wenn daneben geklickt wird
+  document.addEventListener('click', ev => {
+    const menu = document.getElementById('tabs');
+    if (!menu || !menu.classList.contains('open') || ev.target.closest('#tabs, #menu-btn')) return;
+    menu.classList.remove('open');
+    document.getElementById('menu-btn')?.setAttribute('aria-expanded', 'false');
+  });
   // Esc: zurück zur Startseite
   document.addEventListener('keydown', ev => {
     if (ev.key !== 'Escape' || ev.defaultPrevented || ev.ctrlKey || ev.altKey || ev.metaKey || ev.shiftKey) return;
@@ -29,7 +36,7 @@
     if (!istStart) location.href = start;
   });
 
-  const startEditor = () => Promise.all([load('css/editor.css?v=6', true), window.LSVGit ? 0 : load('js/lsv-github.js?v=2'), window.LSVCms ? 0 : load('js/lsv-cms.js?v=3'), window.LSVBilder ? 0 : load('js/bildersammlung.js?v=2')]).then(() => load('js/editor.js?v=8'));
+  const startEditor = () => Promise.all([load('css/editor.css?v=6', true), window.LSVGit ? 0 : load('js/lsv-github.js?v=2'), window.LSVCms ? 0 : load('js/lsv-cms.js?v=5'), window.LSVBilder ? 0 : load('js/bildersammlung.js?v=2')]).then(() => load('js/editor.js?v=8'));
 
   // Fußzeile wie auf der Startseite auf allen Unterseiten (Impressum, Datenschutz, Bearbeiten).
   // Wird nur angezeigt, nicht in die Seiten gespeichert.

@@ -236,14 +236,18 @@ window.LSVCms = (() => {
      ================================================================= */
   function readTabs(indexSrc){
     const d = parse(indexSrc);
-    return [...d.querySelectorAll('#tabs a')].map(a => ({label: a.textContent.trim(), href: a.getAttribute('href')}));
+    // sub = eingerückter Unterpunkt, head = Überschrift ohne eigene Seite
+    return [...d.querySelectorAll('#tabs > li')].map(li => { const a = li.querySelector('a');
+      return {label: li.textContent.trim(), href: a ? a.getAttribute('href') : '', sub: li.classList.contains('unter'), head: !a}; });
   }
   function tabsHtml(tabs, filePath){
     const pre = toRoot(filePath);
     const li = tabs.map(t => {
+      const cls = t.sub ? ' class="unter"' : '';
+      if (t.head) return `    <li${cls}><span>${esc(t.label)}</span></li>`;
       const ext = /^(https?:|mailto:|tel:)/.test(t.href);
       const cur = !ext && t.href === filePath ? ' class="current" aria-current="page"' : '';
-      return `    <li><a href="${esc(ext ? t.href : pre + t.href)}"${cur}>${esc(t.label)}</a></li>`;
+      return `    <li${cls}><a href="${esc(ext ? t.href : pre + t.href)}"${cur}>${esc(t.label)}</a></li>`;
     }).join('\n');
     return `<!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->\n  <ul id="tabs">\n${li}\n  </ul>`;
   }

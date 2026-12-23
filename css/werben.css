@@ -320,3 +320,14 @@ body.artikel .a-cam .btn{background:#fff;border-color:#fff;color:var(--w-blau)}
     .abflug-fuss{font-size:11px;flex-wrap:wrap;gap:4px 10px}
   }
   @media (max-width:360px){ .abflug-en{display:none} }
+
+/* ---------- Kontraste / Lesbarkeit ---------- */
+.w-hero-text{text-shadow:0 1px 3px rgba(6,28,58,.8),0 0 16px rgba(6,28,58,.6)}
+.w-hero-text .btn{text-shadow:none}
+body.artikel .w-hero .btn.ghost{background:rgba(10,35,80,.6)}
+.w-insta{background:linear-gradient(100deg,#b3261e 0%,#b01e7a 50%,#2a4bc4 100%)}
+.article .w-insta p,.article .a-cam p{opacity:1}
+.k-form input,.k-form textarea,.k-form select{border-color:#6f829c}
+body.artikel .w-leiste a{color:#fff}
+body.artikel .abflug-fuss a{color:inherit}
+.abflug-fuss{color:#b4bac3}
