@@ -12,6 +12,17 @@
     el.onload = ok; el.onerror = fail;
     (css ? document.head : document.body).appendChild(el);
   });
+  // Burger-Menü: erster Klick auf einen Oberbegriff klappt die Unterpunkte auf, der nächste öffnet die Seite.
+  // Capture, damit das Menü dabei nicht vom Klick-Handler der Startseite geschlossen wird.
+  document.addEventListener('click', ev => {
+    const kopf = ev.target.closest('#tabs > li > a, #tabs > li > span'), unter = kopf && kopf.nextElementSibling;
+    if (!unter || getComputedStyle(document.getElementById('menu-btn')).display === 'none') return;
+    const li = kopf.parentElement, offen = getComputedStyle(unter).display !== 'none';
+    if (offen && kopf.matches('a')) return;
+    ev.preventDefault(); ev.stopPropagation();
+    document.querySelectorAll('#tabs > li.auf').forEach(x => { if (x !== li) x.classList.remove('auf'); });
+    li.classList.toggle('auf', !offen);
+  }, true);
   // Menü schließen, wenn daneben geklickt wird
   document.addEventListener('click', ev => {
     const menu = document.getElementById('tabs');
