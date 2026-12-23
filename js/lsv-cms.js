@@ -234,24 +234,27 @@ window.LSVCms = (() => {
   /* =================================================================
      SEITEN & REITER
      ================================================================= */
+  // sub = Unterpunkt des Reiters darüber, head = Überschrift ohne eigene Seite
   function readTabs(indexSrc){
     const d = parse(indexSrc);
-    // sub = eingerückter Unterpunkt, head = Überschrift ohne eigene Seite
-    return [...d.querySelectorAll('#tabs > li')].map(li => { const a = li.querySelector('a');
-      return {label: li.textContent.trim(), href: a ? a.getAttribute('href') : '', sub: li.classList.contains('unter'), head: !a}; });
+    return [...d.querySelectorAll('#tabs li')].map(li => { const el = li.firstElementChild, a = el.matches('a');
+      return {label: el.textContent.trim(), href: a ? el.getAttribute('href') : '', sub: li.parentElement.id !== 'tabs', head: !a}; });
   }
   function tabsHtml(tabs, filePath){
     const pre = toRoot(filePath);
-    const li = tabs.map(t => {
-      const cls = t.sub ? ' class="unter"' : '';
-      if (t.head) return `    <li${cls}><span>${esc(t.label)}</span></li>`;
+    const item = t => {
+      if (t.head) return `<span tabindex="0">${esc(t.label)}</span>`;
       const ext = /^(https?:|mailto:|tel:)/.test(t.href);
       const cur = !ext && t.href === filePath ? ' class="current" aria-current="page"' : '';
-      return `    <li${cls}><a href="${esc(ext ? t.href : pre + t.href)}"${cur}>${esc(t.label)}</a></li>`;
-    }).join('\n');
+      return `<a href="${esc(ext ? t.href : pre + t.href)}"${cur}>${esc(t.label)}</a>`;
+    };
+    const groups = [];
+    tabs.forEach(t => t.sub && groups.length ? groups[groups.length - 1].subs.push(t) : groups.push({t, subs: []}));
+    const li = groups.map(g => `    <li>${item(g.t)}${g.subs.length ? `\n      <ul>\n${g.subs.map(x => `        <li>${item(x)}</li>`).join('\n')}\n      </ul>\n    ` : ''}</li>`).join('\n');
     return `<!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->\n  <ul id="tabs">\n${li}\n  </ul>`;
   }
-  const TABS_RE = /(<!-- Reiter[^\n]*-->\s*)?<ul id="tabs">[\s\S]*?<\/ul>/;
+  // bis zum </ul> direkt vor </header>, weil Unterpunkte eigene Listen sind
+  const TABS_RE = /(<!-- Reiter[^\n]*-->\s*)?<ul id="tabs">[\s\S]*?<\/ul>(?=\s*<\/header>)/;
   const site = {
     async load(gh){
       const files = await gh.listFiles();

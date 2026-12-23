@@ -3,7 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flugvorbereitung – LSV Regensburg</title>
-<link rel="stylesheet" href="../css/stil.css?v=20261223b">
+<link rel="stylesheet" href="../css/stil.css?v=20261223c">
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="">
 <style>
   /* NOTAM-Karte: eigene Karte mit Lufträumen und NOTAMs (Daten: daten/notams/, Skript: js/notamkarte.js) */
@@ -104,15 +104,21 @@
   </button>
   <!-- Reiter: im Bearbeitungsmodus unter „Verwaltung → Seiten & Reiter“ pflegen -->
   <ul id="tabs">
-    <li><a href="../seiten/verein.html">Verein</a></li>
-    <li class="unter"><a href="../seiten/jugend.html">Jugend</a></li>
-    <li class="unter"><a href="../seiten/streckenflug.html">Streckenflug</a></li>
-    <li class="unter"><a href="../seiten/werkstatt.html">Werkstatt</a></li>
-    <li class="unter"><a href="../seiten/webcams.html">Webcams</a></li>
+    <li><a href="../seiten/verein.html">Verein</a>
+      <ul>
+        <li><a href="../seiten/jugend.html">Jugend</a></li>
+        <li><a href="../seiten/streckenflug.html">Streckenflug</a></li>
+        <li><a href="../seiten/werkstatt.html">Werkstatt</a></li>
+        <li><a href="../seiten/webcams.html">Webcams</a></li>
+      </ul>
+    </li>
     <li><a href="../seiten/pilot-werden.html">Pilot werden</a></li>
-    <li><span>Für Piloten</span></li>
-    <li class="unter"><a href="../seiten/anflug.html">Anflug für Piloten</a></li>
-    <li class="unter"><a href="../seiten/flugvorbereitung.html" class="current" aria-current="page">Flugvorbereitung</a></li>
+    <li><span tabindex="0">Für Piloten</span>
+      <ul>
+        <li><a href="../seiten/anflug.html">Anflug für Piloten</a></li>
+        <li><a href="../seiten/flugvorbereitung.html" class="current" aria-current="page">Flugvorbereitung</a></li>
+      </ul>
+    </li>
     <li><a href="../seiten/mitfliegen.html">Mitfliegen</a></li>
   </ul>
 </header>

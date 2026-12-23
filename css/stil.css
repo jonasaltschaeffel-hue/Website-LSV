@@ -49,7 +49,7 @@ a{color:inherit}
 .brand img,.brand .shield{height:52px;width:auto;display:block}
 .brand .name{font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:24px;letter-spacing:.02em;line-height:1}
 .brand .name small{display:block;font-weight:500;font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--navy-soft);margin-top:3px}
-/* Burger-Menü auf allen Bildschirmgrößen: Oberbegriffe, darunter eingerückt die Unterseiten (li.unter) */
+/* Handy, Tablet, schmale Fenster: Burger-Menü; breiter mit Maus: Leiste (unten) */
 #tabs{display:none;list-style:none;position:absolute;top:var(--header-h);right:12px;flex-direction:column;background:#fff;border-radius:6px;padding:10px;
   min-width:270px;max-height:calc(100vh - var(--header-h) - 12px);overflow-y:auto;box-shadow:0 18px 40px -12px rgba(10,40,80,.4)}
 #tabs.open{display:flex}
@@ -58,9 +58,9 @@ a{color:inherit}
   font-family:Calibri,Carlito,Arial,sans-serif;font-weight:700;font-size:18px;letter-spacing:.03em;
   transition:background .2s,color .2s;
 }
-#tabs li:not(.unter):not(:first-child){border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
-#tabs .unter{margin-left:14px;border-left:2px solid rgba(15,44,76,.2);padding-left:6px}
-#tabs .unter a,#tabs .unter span{font-weight:500;font-size:17px;padding:7px 12px}
+#tabs>li+li{border-top:1px solid var(--line);margin-top:6px;padding-top:6px}
+#tabs ul{list-style:none;margin-left:14px;border-left:2px solid rgba(15,44,76,.2);padding-left:6px}
+#tabs ul a,#tabs ul span{font-weight:500;font-size:17px;padding:7px 12px}
 #tabs a:hover{background:rgba(15,44,76,.08)}
 #tabs a.current{background:var(--navy);color:#fff}
 #tabs a.cta{background:var(--blue-text);color:#fff;margin-left:8px}
@@ -284,7 +284,6 @@ body:not(.artikel)::before{background:#4378c8 url(../img/himmel.jpg?v=1) center 
 @keyframes lsv-fade-in{from{opacity:0}to{opacity:1}}
 @keyframes lsv-rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 main .card,main .article{animation:lsv-rise-in .9s cubic-bezier(.2,.7,.2,1) both}
-#start .card{animation-delay:.1s}
 #timeline{animation:lsv-fade-in 1.2s ease .3s both}
 @media (prefers-reduced-motion:reduce){#sky,#glider-3d,#glider-photo{transition:none}main .card,main .article,#timeline{animation:none}}
 
@@ -336,7 +335,11 @@ body.artikel .soon{background:rgba(10,35,80,.08);border-color:rgba(10,35,80,.25)
 /* ---------- Kontraste / Lesbarkeit (Ziel: WCAG AA, 4,5:1) ---------- */
 /* Startseite: dunkle Fläche hinter dem Text, damit weiße Schrift auch vor weißen Wolken lesbar bleibt */
 body:not(.artikel) main{--shadow:none}
-body:not(.artikel) main .card{background:rgba(10,35,80,.76);border-radius:6px;padding:clamp(18px,2.6vw,36px)}
+body:not(.artikel) main .card{position:relative;isolation:isolate;padding:clamp(18px,2.6vw,36px)}
+/* weich auslaufende Fläche ohne sichtbaren Rand */
+body:not(.artikel) main .card::before{content:"";position:absolute;z-index:-1;inset:-34px;background:rgba(16,52,112,.78);
+  --m:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent),linear-gradient(transparent,#000 50px,#000 calc(100% - 50px),transparent);
+  -webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
 body:not(.artikel) .eyebrow,body:not(.artikel) .tile .meta,body:not(.artikel) table.ad th{color:#ffd9a8 !important;text-shadow:none}
 body:not(.artikel) #start h1 span{color:#ffd9a8 !important;text-shadow:none}
 body:not(.artikel) .note{opacity:1;text-shadow:none}
@@ -352,6 +355,48 @@ a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible,t
 body .sf-fuss,body .nk-fuss{color:#b9cde3}
 @media (max-width:520px){
   body:not(.artikel) main .card{padding:16px 12px}
-  body:not(.artikel) .abflug-en{display:none}
   .article h1{font-size:clamp(28px,9.2vw,44px)}
+}
+
+/* ---------- Startbild: Foto läuft an den Rändern weich in den Wolkenhimmel aus ---------- */
+main{overflow-x:clip}
+#start{position:relative;flex-direction:column;align-items:flex-start;padding-top:0}
+#start::before{content:"";position:absolute;top:0;bottom:0;right:0;left:calc(-1*var(--tl-width));background:linear-gradient(90deg,rgba(16,52,112,.74) 28%,rgba(16,52,112,0) 60%);
+  height:calc(100vh - var(--header-h));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
+.start-bild{position:absolute;top:calc((100vh - var(--header-h))/2);right:-5vw;width:min(62vw,118vh);height:auto;transform:translateY(-50%);
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 84%,transparent);-webkit-mask-composite:source-in;
+  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 84%,transparent);mask-composite:intersect}
+.start-held{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--header-h));padding:24px 0}
+.start-gruss{font-size:clamp(17px,1.6vw,24px);font-weight:700;letter-spacing:.04em;margin-bottom:12px}
+#start .start-held h1{font-size:clamp(50px,5.3vw,104px);line-height:1;margin-bottom:26px}
+#start .lead{margin-bottom:0;max-width:28vw}
+@media (min-width:901px) and (max-width:1200px){
+  #start .start-held h1{font-size:4.5vw}
+  .start-bild{right:-8vw}
+  #start .lead{max-width:25vw}
+}
+@media (max-width:900px) and (orientation:landscape){ #start .lead{max-width:40vw} }
+@media (max-width:900px) and (orientation:portrait){
+  /* Handy: Flugzeug im Steigflug, Text unten auf dunklem Verlauf */
+  .start-held{z-index:2;justify-content:flex-end;min-height:max(calc(100svh - var(--header-h)),620px);padding:0 0 36px}
+  .start-bild{width:min(150vw,96vh);top:-9vw;right:-22vw;max-width:none;transform:rotate(-24deg)}
+  #start::before{z-index:1;bottom:auto;height:calc(max(calc(100svh - var(--header-h)),620px) + 90px);background:linear-gradient(rgba(16,52,112,0) 34%,rgba(16,52,112,.82) 52%);-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
+  #start .lead{max-width:none}
+}
+
+/* ---------- PC: Oberbegriffe in der Leiste, Unterpunkte klappen bei Maus oder Tastaturfokus auf ---------- */
+@media (min-width:981px) and (hover:hover){
+  #menu-btn{display:none}
+  #tabs,#tabs.open{display:flex;flex-direction:row;gap:6px;position:static;margin-left:auto;background:none;box-shadow:none;padding:0;min-width:0;max-height:none;overflow:visible}
+  #tabs>li{position:relative}
+  #tabs>li+li{border-top:0;margin-top:0;padding-top:0}
+  #tabs>li>a,#tabs>li>span{cursor:pointer;padding:10px 16px}
+  #tabs>li>span{cursor:default}
+  #tabs>li:has(ul)>:first-child::after{content:"";display:inline-block;width:7px;height:7px;margin-left:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:translateY(-3px) rotate(45deg)}
+  #tabs>li:hover>span,#tabs>li:hover>a:not(.current){background:rgba(15,44,76,.08)}
+  #tabs>li:has(ul .current)>:first-child{box-shadow:inset 0 -3px 0 var(--navy)}
+  #tabs ul{position:absolute;top:100%;left:0;margin:0;padding:8px;border:0;min-width:210px;background:#fff;border-radius:6px;box-shadow:0 18px 40px -12px rgba(10,40,80,.4);
+    visibility:hidden;opacity:0;transition:opacity .15s,visibility .15s}
+  #tabs>li:hover>ul,#tabs>li:focus-within>ul{visibility:visible;opacity:1}
+  #tabs>li:last-child>ul{left:auto;right:0}
 }
