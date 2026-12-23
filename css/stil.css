@@ -360,28 +360,26 @@ body .sf-fuss,body .nk-fuss{color:#b9cde3}
   .article h1{font-size:clamp(28px,9.2vw,44px)}
 }
 
-/* ---------- Startbild: Foto läuft an den Rändern weich in den Wolkenhimmel aus ---------- */
+/* ---------- Startbild: freigestelltes Flugzeug vor dem Wolkenhimmel ---------- */
 main{overflow-x:clip}
 #start{position:relative;flex-direction:column;align-items:flex-start;padding-top:0}
 #start::before{content:"";position:absolute;top:0;bottom:0;right:0;left:calc(-1*var(--tl-width));background:linear-gradient(90deg,rgba(16,52,112,.74) 28%,rgba(16,52,112,0) 60%);
   height:calc(100vh - var(--header-h));-webkit-mask-image:linear-gradient(#000 82%,transparent);mask-image:linear-gradient(#000 82%,transparent)}
-.start-bild{position:absolute;top:calc((100vh - var(--header-h))/2);right:-5vw;width:min(62vw,118vh);height:auto;transform:translateY(-50%);
-  -webkit-mask-image:linear-gradient(90deg,transparent,#000 11%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 84%,transparent);-webkit-mask-composite:source-in;
-  mask-image:linear-gradient(90deg,transparent,#000 11%,#000 92%,transparent),linear-gradient(transparent,#000 13%,#000 84%,transparent);mask-composite:intersect}
+.start-bild{position:absolute;top:calc((100vh - var(--header-h))/2);right:1.5vw;width:min(49vw,93vh);height:auto;transform:translateY(-50%)}
 .start-held{position:relative;display:flex;flex-direction:column;justify-content:center;min-height:calc(100vh - var(--header-h));padding:24px 0}
 .start-gruss{font-size:clamp(17px,1.6vw,24px);font-weight:700;letter-spacing:.04em;margin-bottom:12px}
 #start .start-held h1{font-size:clamp(50px,5.3vw,104px);line-height:1;margin-bottom:26px}
 #start .lead{margin-bottom:0;max-width:28vw}
 @media (min-width:901px) and (max-width:1200px){
   #start .start-held h1{font-size:4.5vw}
-  .start-bild{right:-8vw}
+  .start-bild{right:-1vw}
   #start .lead{max-width:25vw}
 }
 @media (max-width:900px) and (orientation:landscape){ #start .lead{max-width:40vw} }
 @media (max-width:900px) and (orientation:portrait){
   /* Handy: Flugzeug im Steigflug, Text unten auf dunklem Verlauf */
   .start-held{z-index:2;justify-content:flex-end;min-height:max(calc(100svh - var(--header-h)),620px);padding:0 0 36px}
-  .start-bild{width:min(150vw,96vh);top:-9vw;right:-22vw;max-width:none;transform:rotate(-24deg)}
+  .start-bild{width:min(118vw,75vh);top:5vw;right:-6vw;max-width:none;transform:rotate(-24deg)}
   #start::before{z-index:1;bottom:auto;height:calc(max(calc(100svh - var(--header-h)),620px) + 90px);background:linear-gradient(rgba(16,52,112,0) 34%,rgba(16,52,112,.82) 52%);-webkit-mask-image:linear-gradient(#000 calc(100% - 110px),transparent);mask-image:linear-gradient(#000 calc(100% - 110px),transparent)}
   #start .lead{max-width:none}
 }
