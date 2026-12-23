@@ -338,15 +338,14 @@ body.artikel .soon{background:rgba(10,35,80,.08);border-color:rgba(10,35,80,.25)
 .w-ico .ic{vertical-align:top}
 
 /* ---------- Kontraste / Lesbarkeit (Ziel: WCAG AA, 4,5:1) ---------- */
-/* Startseite: dunkle Fläche hinter dem Text, damit weiße Schrift auch vor weißen Wolken lesbar bleibt */
-body:not(.artikel) main{--shadow:none}
+/* Startseite: keine Kästen; ein dunkler Schein direkt um die Buchstaben hält weiße Schrift auch vor Wolken lesbar */
+body:not(.artikel) main{--shadow:0 0 2px rgba(10,36,82,.95),0 1px 4px rgba(10,36,82,.9),0 0 9px rgba(10,36,82,.8),0 0 20px rgba(10,36,82,.6);text-shadow:var(--shadow)}
 body:not(.artikel) main .card{position:relative;isolation:isolate;padding:24px 26px}
-/* ein Kasten je Abschnitt, eng um den Inhalt, mit weich verblendetem Rand */
-body:not(.artikel) main .card::before,.start-held::before{content:"";position:absolute;z-index:-1;inset:-10px;background:rgba(16,52,112,.8);filter:blur(22px);border-radius:30px;pointer-events:none}
-@media (max-width:820px){ body:not(.artikel) main .card::before,.start-held::before{inset:-8px;filter:blur(14px);border-radius:22px} }
-body:not(.artikel) .eyebrow,body:not(.artikel) .tile .meta,body:not(.artikel) table.ad th{color:#ffd9a8 !important;text-shadow:none}
-body:not(.artikel) #start h1 span{color:#ffd9a8 !important;text-shadow:none}
-body:not(.artikel) .note{opacity:1;text-shadow:none}
+body:not(.artikel) main :is(.news,.karte,input,textarea,.btn.primary){text-shadow:none}
+body:not(.artikel) .card>.btn.ghost:not(:hover),body:not(.artikel) .filter button:not(:hover,[aria-pressed="true"]){background:rgba(16,52,112,.6)}
+body:not(.artikel) .eyebrow,body:not(.artikel) .tile .meta,body:not(.artikel) table.ad th{color:#ffd9a8 !important;text-shadow:inherit}
+body:not(.artikel) #start h1 span{color:#ffd9a8 !important;text-shadow:inherit}
+body:not(.artikel) .note{opacity:1}
 body:not(.artikel) .btn.primary{border-color:#fff}
 .tl-label{stroke:#0c284b;stroke-width:4px}
 .tl-label.active{stroke:#0c284b}
