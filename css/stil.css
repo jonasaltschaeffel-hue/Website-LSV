@@ -336,10 +336,12 @@ body.artikel .soon{background:rgba(10,35,80,.08);border-color:rgba(10,35,80,.25)
 /* Startseite: dunkle Fläche hinter dem Text, damit weiße Schrift auch vor weißen Wolken lesbar bleibt */
 body:not(.artikel) main{--shadow:none}
 body:not(.artikel) main .card{position:relative;isolation:isolate;padding:clamp(18px,2.6vw,36px)}
-/* weich auslaufende Fläche ohne sichtbaren Rand */
-body:not(.artikel) main .card::before{content:"";position:absolute;z-index:-1;inset:-34px;background:rgba(16,52,112,.78);
-  --m:linear-gradient(90deg,transparent,#000 50px,#000 calc(100% - 50px),transparent),linear-gradient(transparent,#000 50px,#000 calc(100% - 50px),transparent);
+/* weich auslaufende Fläche: --a = Überstand, --v = Länge des Verlaufs (Zwischenstufen, damit er ohne sichtbare Kante beginnt und endet) */
+body:not(.artikel) main .card::before{--a:110px;--v:145px;content:"";position:absolute;z-index:-1;inset:calc(-1*var(--a));background:rgba(16,52,112,.78);
+  --s:transparent,rgba(0,0,0,.1) calc(var(--v)*.2),rgba(0,0,0,.5) calc(var(--v)*.5),rgba(0,0,0,.9) calc(var(--v)*.8),#000 var(--v),#000 calc(100% - var(--v)),rgba(0,0,0,.9) calc(100% - var(--v)*.8),rgba(0,0,0,.5) calc(100% - var(--v)*.5),rgba(0,0,0,.1) calc(100% - var(--v)*.2),transparent;
+  --m:linear-gradient(90deg,var(--s)),linear-gradient(var(--s));
   -webkit-mask-image:var(--m);-webkit-mask-composite:source-in;mask-image:var(--m);mask-composite:intersect}
+@media (max-width:820px){ body:not(.artikel) main .card::before{--a:60px;--v:74px} }
 body:not(.artikel) .eyebrow,body:not(.artikel) .tile .meta,body:not(.artikel) table.ad th{color:#ffd9a8 !important;text-shadow:none}
 body:not(.artikel) #start h1 span{color:#ffd9a8 !important;text-shadow:none}
 body:not(.artikel) .note{opacity:1;text-shadow:none}
